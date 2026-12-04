@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project — Studio Nives</title>
+  <meta name="description" content="Studio Nives is an independent graphic design studio from Brazil: brand identity and graphic design for clients worldwide.">
+  <link rel="preload" href="assets/fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mynerve-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1796419405">
+</head>
+<body>
+
+  <!-- ================= HEADER =================
+       Grid de 12 colunas, as mesmas do rodapé do hero -->
+  <header class="header grid">
+    <a class="header__mark" href="index.html" aria-label="Studio Nives">S /N</a>
+
+    <p class="header__contact">
+      <span data-i18n="h.commissions">Commissions &amp; correspondence</span><br>
+      <a href="mailto:hello@nives.studio">E. hello@nives.studio</a>
+    </p>
+
+    <nav class="header__nav" aria-label="Main">
+      <a href="index.html#work" data-i18n="nav.work">Work</a>
+      <a href="index.html#services" data-i18n="nav.services">Services</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <p class="header__about" data-i18n="h.about">An independent studio for brand identity and graphic design, across print and digital.</p>
+
+    <div class="header__lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </header>
+
+  <main class="proj" id="top">
+
+    <!-- título + ficha técnica -->
+    <section class="proj__intro">
+      <div class="proj__meta grid">
+        <h1 class="proj__name" data-p="name">&nbsp;</h1>
+        <div class="proj__field proj__field--type"><p class="proj__label" data-p="l.type">Project type</p><p data-p="type">&nbsp;</p></div>
+        <div class="proj__field proj__field--role"><p class="proj__label" data-p="l.role">Role</p><p data-p="role">&nbsp;</p></div>
+        <div class="proj__field proj__field--year"><p class="proj__label" data-p="l.year">Year</p><p data-p="year">&nbsp;</p></div>
+      </div>
+      <div class="proj__hero grid">
+        <p class="proj__desc" data-p="desc">&nbsp;</p>
+        <figure class="proj__heroimg"><img data-img="0" alt=""></figure>
+      </div>
+    </section>
+
+    <!-- blocos do projeto (texto · par de imagens · painel · carrossel) -->
+    <div class="proj__blocks" data-blocks></div>
+
+    <!-- outros projetos -->
+    <nav class="proj__next grid" aria-label="More projects" data-next></nav>
+  </main>
+
+  <!-- footer reduzido (só nas páginas de projeto) -->
+  <footer class="footer footer--mini" id="contact">
+    <div class="fmini grid">
+      <ul class="fmini__links">
+        <li><a href="mailto:hello@nives.studio">hello@nives.studio</a></li>
+        <!-- LINKS: coloque aqui os endereços reais -->
+        <li><a href="#" data-todo>Instagram</a></li>
+        <li><a href="#" data-todo>Behance</a></li>
+      </ul>
+      <p class="fmini__cta">
+        <span data-i18n="ct.title">What are you working on?</span>
+        <a href="mailto:hello@nives.studio?subject=Project%20enquiry" data-i18n="ct.send">Send an enquiry ↗</a>
+      </p>
+      <p class="fmini__copy"><span data-i18n="f.studio">Studio Nives © 2026</span><br><span data-i18n="f.where">Brazil — Worldwide.</span></p>
+      <a class="fmini__top" href="#" data-i18n="f.top">Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- status fixo do estúdio (some quando o footer aparece) -->
+  <div class="live-pill" data-pill aria-hidden="true">
+    <span class="live__dot"></span>
+    <span class="live-pill__where" data-i18n="f.country">Brazil</span>
+    <time data-clock-short>--:--</time>
+    <span class="live-pill__state" data-pill-state></span>
+  </div>
+
+  <script src="projects.js?v=1796419405"></script>
+  <script src="script.js?v=1796419405"></script>
+</body>
+</html>

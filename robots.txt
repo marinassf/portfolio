@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /briefing-identidade
-Disallow: /briefing-gastronomia
-Disallow: /briefing-servicos
-
-Sitemap: https://nives.studio/sitemap.xml

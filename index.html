@@ -1,180 +1,234 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NIVES STUDIO — Estúdio de Design Gráfico</title>
-    <meta name="description"
-        content="Estúdio independente de design gráfico no Brasil. Identidade visual, editorial, impresso e digital.">
-
-    <!-- OPEN GRAPH -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="NIVES STUDIO — Estúdio de Design Gráfico">
-    <meta property="og:description"
-        content="Estúdio independente de design gráfico no Brasil. Identidade visual, editorial, impresso e digital.">
-    <meta property="og:locale" content="pt_BR">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#ffffff">
-
-    <!-- FAVICON -->
-    <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' text-anchor='middle' fill='%230a0a0a'%3EN%3C/text%3E%3C/svg%3E">
-
-    <!-- TYPE: mono para o corpo, grotesca apertada para o display -->
-
-    <link rel="stylesheet" href="styles.css?v=2">
-
-    <!-- SEO -->
-    <link rel="canonical" href="https://nives.studio/">
-    <meta property="og:url" content="https://nives.studio/">
-    <meta property="og:site_name" content="Nives Studio">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nives Studio","alternateName":"NIVES STUDIO","url":"https://nives.studio","description":"Estúdio independente de design gráfico no Brasil. Identidade visual, editorial, impresso e digital.","email":"hello@nives.studio","areaServed":"Worldwide","knowsLanguage":["pt-BR","en"]}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Nives — Visual identity & graphic design</title>
+  <meta name="description" content="Studio Nives is an independent graphic design studio from Brazil: brand identity and graphic design for clients worldwide.">
+  <link rel="preload" href="assets/fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mynerve-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1796419405">
 </head>
-
 <body>
-    <div class="specks"></div>
-    <div class="noise"></div>
 
-    <!-- HEADER -->
-    <header id="site-header">
-        <div class="header-left">
-            <span class="logo">NIVES STUDIO</span>
-            <span class="mono muted desktop-only">FILE_000</span>
-        </div>
-        <nav class="header-center" id="main-nav">
-            <a href="#work" data-i18n="nav.work">TRABALHOS</a>
-            <a href="/services" data-i18n="nav.services">SERVIÇOS</a>
-            <a href="https://wa.me/5566920002322?text=Ol%C3%A1%2C%20Marina!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-i18n="nav.contact" target="_blank" rel="noopener">CONTATO</a>
-        </nav>
-        <div class="header-right">
-            <button id="nav-toggle" class="mono" aria-expanded="false" aria-controls="main-nav"
-                data-i18n="nav.menu">[ MENU ]</button>
-            <button id="lang-toggle" class="mono" aria-label="Toggle Language">PT / EN</button>
-        </div>
-    </header>
+  <!-- ================= HEADER =================
+       Grid de 12 colunas, as mesmas do rodapé do hero -->
+  <header class="header grid">
+    <a class="header__mark" href="#top" aria-label="Studio Nives">S /N</a>
 
-    <main>
-        <!-- HERO — MINIMALISTA -->
-        <section id="hero" class="observe">
-            <div class="hero-top-label">
-                <span data-i18n="hero.label">( ESTÚDIO DE DESIGN )</span>
+    <p class="header__contact">
+      <span data-i18n="h.commissions">Commissions &amp; correspondence</span><br>
+      <a href="mailto:hello@nives.studio">E. hello@nives.studio</a>
+    </p>
+
+    <nav class="header__nav" aria-label="Main">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <p class="header__about" data-i18n="h.about">An independent studio for brand identity and graphic design, across print and digital.</p>
+
+    <div class="header__lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-label="Studio Nives">
+      <div class="lockup">
+        <p class="lockup__kicker" data-i18n="hero.kicker">Studio</p>
+        <h1 class="lockup__name" data-fit-name>S /NIVES</h1>
+        <ul class="lockup__grid" data-fit-grid>
+          <li data-i18n="hero.t1">Brand identity</li>
+          <li data-i18n="hero.t2">Graphic design</li>
+          <li data-i18n="hero.t3">Editorial</li>
+          <li data-i18n="hero.t4">Packaging</li>
+          <li data-i18n="hero.t5">Print</li>
+          <li data-i18n="hero.t6">Digital</li>
+          <li>Brasil</li>
+          <li aria-hidden="true">/</li>
+          <li data-i18n="hero.t7">Worldwide</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- PROJETOS — faixa contínua (ref. ondermeier.com) -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__head grid">
+        <h2 class="work__title" id="work-title" data-i18n="work.title">Selected work</h2>
+        <span class="work__count">(04)</span>
+        <span class="work__note" data-i18n="work.note">Provisional images</span>
+      </div>
+
+      <div class="strip" data-strip>
+        <ul class="strip__track" data-strip-track>
+          <!-- IMAGENS PROVISÓRIAS: fotos livres do Unsplash (carregadas da internet). Sem internet, aparecem os mockups de assets/work/.
+               Para usar as fotos reais: salve em assets/work/ e troque o src de cada <img> por assets/work/nome.jpg -->
+          <li class="tile"><a href="project.html?p=margem" class="tile__link">
+            <img src="https://images.unsplash.com/photo-1669060699449-3d6ff88006a8?w=900&amp;h=1200&amp;fit=crop&amp;q=80&amp;auto=format" onerror="this.onerror=null;this.src='assets/work/margem.jpg'" alt="Margem" width="900" height="1200" loading="lazy" decoding="async">
+            <span class="tile__cap"><span>01</span><span>Margem</span></span>
+          </a></li>
+          <li class="tile"><a href="project.html?p=stoop" class="tile__link">
+            <img src="https://images.unsplash.com/photo-1610458034932-dc165f29499e?w=900&amp;h=1200&amp;fit=crop&amp;q=80&amp;auto=format" onerror="this.onerror=null;this.src='assets/work/stoop.jpg'" alt="STOOP" width="900" height="1200" loading="lazy" decoding="async">
+            <span class="tile__cap"><span>02</span><span>STOOP</span></span>
+          </a></li>
+          <li class="tile"><a href="project.html?p=ladeira" class="tile__link">
+            <img src="https://images.unsplash.com/photo-1595434091143-b375ced5fe5c?w=900&amp;h=1200&amp;fit=crop&amp;q=80&amp;auto=format" onerror="this.onerror=null;this.src='assets/work/ladeira.jpg'" alt="Ladeira" width="900" height="1200" loading="lazy" decoding="async">
+            <span class="tile__cap"><span>03</span><span>Ladeira</span></span>
+          </a></li>
+          <li class="tile"><a href="project.html?p=media-tarde" class="tile__link">
+            <img src="https://images.unsplash.com/photo-1686431984547-3f46779ba98e?w=900&amp;h=1200&amp;fit=crop&amp;q=80&amp;auto=format" onerror="this.onerror=null;this.src='assets/work/media-tarde.jpg'" alt="Media Tarde" width="900" height="1200" loading="lazy" decoding="async">
+            <span class="tile__cap"><span>04</span><span>Media Tarde</span></span>
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="work__foot">
+        <a href="project.html?p=margem" class="work__all" data-i18n="work.all">See all projects</a>
+      </div>
+    </section>
+    <!-- SERVIÇOS + FAQ — cards que empilham ao rolar (stacking scroll) -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="sec__head grid">
+        <h2 class="sec__title" id="services-title" data-i18n="sv.title">What I do</h2>
+        <span class="sec__label" data-i18n="sv.label">Services</span>
+      </div>
+
+      <div class="stack">
+        <article class="card" style="--i:0">
+          <div class="card__tab">
+            <h3><span class="card__n">01.</span><span data-i18n="sv1.name">Brand Identity</span></h3>
+            <span class="card__count">01 / 03</span>
+          </div>
+          <div class="card__body">
+            <div class="card__col card__col--a">
+              <p class="card__label" data-i18n="c.package">Package</p>
+              <p class="card__pkg" data-i18n="sv1.pkg">The Signature Package</p>
+              <p class="card__meta"><span data-i18n="sv1.time">Timeline — 3–5 weeks.</span><br><span data-i18n="sv1.note">Additional graphic design services can be incorporated into the package.</span></p>
             </div>
-
-            <div class="hero-manifesto">
-                <p class="hero-text" data-i18n="hero.manifesto">
-                    DESIGN GRÁFICO PARA IDEIAS QUE PEDEM FORMA, CLAREZA E PERSONALIDADE —<br>ENTRE IDENTIDADE,
-                    EDITORIAL, IMPRESSO E DIGITAL.
-                </p>
-                <p class="hero-location muted" data-i18n="hero.location">
-                    BRASIL / WORLDWIDE
-                </p>
+            <div class="card__col card__col--b">
+              <p class="card__label" data-i18n="c.overview">Overview</p>
+              <p class="card__lead" data-i18n="sv1.lead">A visual identity built from the ground up, bringing together research, creative direction and a cohesive graphic system.</p>
             </div>
-        </section>
-
-        <!-- PORTFOLIO / SELECTED WORK -->
-        <section id="work">
-            <div class="section-header observe">
-                <h2 class="mono title-small" data-i18n="work.title">[01] TRABALHOS SELECIONADOS</h2>
-                <span class="mono muted" data-i18n="work.ref">REF.001—003</span>
+            <div class="card__col card__col--c">
+              <p class="card__label"><span data-i18n="sv1.inc">Included</span> <span class="card__qty">(10)</span></p>
+              <ol class="card__list"><li data-i18n="sv1.i1">Brand discovery &amp; research</li><li data-i18n="sv1.i2">Creative direction &amp; moodboard</li><li data-i18n="sv1.i3">Logo system</li><li data-i18n="sv1.i4">Colour palette</li><li data-i18n="sv1.i5">Typography system</li><li data-i18n="sv1.i6">Graphic elements &amp; patterns</li><li data-i18n="sv1.i7">Photography direction</li><li data-i18n="sv1.i8">Brand presentation &amp; mockups</li><li data-i18n="sv1.i9">Brand guidelines</li><li data-i18n="sv1.i10">Final brand assets</li></ol>
             </div>
+          </div>
+        </article>
 
-            <div class="projects-wrapper">
-                <div class="projects-grid" id="projects-grid">
-                    <a href="/project-afora" class="project-card-link">
-                        <article class="project-card">
-                            <div class="project-top-meta">
-                                <h3 class="project-title"><span class="index-num">0.1</span>&nbsp;&nbsp;AFORA</h3>
-                                <span class="project-category mono muted" data-i18n="work.cat.id">IDENTIDADE VISUAL</span>
-                            </div>
-                            <div class="project-image-container">
-                                <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1000&q=80 1000w" sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                                    alt="Afora Arquitetura" loading="lazy">
-                            </div>
-                            <span class="caption" data-i18n="work.cap.afora">Arquitetura / São Paulo</span>
-                        </article>
-                    </a>
-
-                    <a href="/project-lilt" class="project-card-link">
-                        <article class="project-card">
-                            <div class="project-top-meta">
-                                <h3 class="project-title"><span class="index-num">0.2</span>&nbsp;&nbsp;LILT</h3>
-                                <span class="project-category mono muted" data-i18n="work.cat.id">IDENTIDADE VISUAL</span>
-                            </div>
-                            <div class="project-image-container">
-                                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80 1000w" sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                                    alt="Lilt Cafeteria" loading="lazy">
-                            </div>
-                            <span class="caption" data-i18n="work.cap.lilt">Gastronomia / Curitiba</span>
-                        </article>
-                    </a>
-
-                    <a href="/project-helena" class="project-card-link">
-                        <article class="project-card">
-                            <div class="project-top-meta">
-                                <h3 class="project-title"><span class="index-num">0.3</span>&nbsp;&nbsp;HELENA PRADO
-                                </h3>
-                                <span class="project-category mono muted" data-i18n="work.cat.id">IDENTIDADE VISUAL</span>
-                            </div>
-                            <div class="project-image-container">
-                                <img src="https://images.unsplash.com/photo-1544027993-37dbd58eea6d?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1544027993-37dbd58eea6d?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1544027993-37dbd58eea6d?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1544027993-37dbd58eea6d?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1544027993-37dbd58eea6d?auto=format&fit=crop&w=1000&q=80 1000w" sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                                    alt="Helena Prado Psicóloga" loading="lazy">
-                            </div>
-                            <span class="caption" data-i18n="work.cap.helena">Psicologia / Belo Horizonte</span>
-                        </article>
-                    </a>
-                </div>
-
-                <div class="carousel-nav">
-                    <button id="prev-project" aria-label="Previous">⟵</button>
-                    <button id="next-project" aria-label="Next">⟶</button>
-                </div>
+        <article class="card" style="--i:1">
+          <div class="card__tab">
+            <h3><span class="card__n">02.</span><span data-i18n="sv2.name">Graphic Design</span></h3>
+            <span class="card__count">02 / 03</span>
+          </div>
+          <div class="card__body">
+            <div class="card__col card__col--a">
+              <p class="card__label" data-i18n="c.format">Format</p>
+              <p class="card__meta card__meta--on" data-i18n="sv2.note">Available independently or as additions to the Signature Package.</p>
             </div>
-        </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer id="footer" class="observe">
-        <div class="footer-top">
-            <div class="footer-cta">
-                <span class="footer-cta-note mono muted" data-i18n="footer.headline.note">(ADORARIA OUVIR SUA IDEIA)</span>
-                <h2 class="footer-headline" data-i18n="footer.headline">VAMOS CRIAR<br>ALGO JUNTOS.</h2>
-                <a href="mailto:hello@nives.studio" class="email-link">HELLO@NIVES.STUDIO <span
-                        class="arrow">→</span></a>
+            <div class="card__col card__col--b">
+              <p class="card__label" data-i18n="c.overview">Overview</p>
+              <p class="card__lead" data-i18n="sv2.lead">Design across print and digital, from individual pieces to complete collections of branded materials.</p>
             </div>
-
-            <div class="footer-widget">
-                <div class="widget-time">
-                    <span data-i18n="footer.widget.city">Brasil</span> • <span id="live-clock">16:00:00</span><br>
-                    <span class="weather">
-                        <span id="weather-temp"></span>
-                        <span id="weather-icon">☼</span>
-                    </span>
-                </div>
-
-                <div class="office-status mono">
-                    <span class="status-dot" id="status-dot"></span>
-                    <span id="status-text">ESTÚDIO ABERTO</span>
-                </div>
-
-                <div class="widget-tag mono muted" data-i18n="footer.widget.tag">
-                    ESTÚDIO DE DESIGN GRÁFICO<br>DESDE 2026.
-                </div>
+            <div class="card__col card__col--c">
+              <p class="card__label"><span data-i18n="sv2.inc">Disciplines</span> <span class="card__qty">(05)</span></p>
+              <ol class="card__list"><li data-i18n="sv2.i1">Stationery &amp; brand collateral</li><li data-i18n="sv2.i2">Editorial design</li><li data-i18n="sv2.i3">Print design</li><li data-i18n="sv2.i4">Packaging design</li><li data-i18n="sv2.i5">Digital design</li></ol>
             </div>
-        </div>
+          </div>
+        </article>
 
-        <div class="footer-bottom">
-            <div class="social-links mono">
-                <a href="#" target="_blank" rel="noopener">INSTAGRAM</a>
-                <a href="#" target="_blank" rel="noopener">BEHANCE</a>
+        <article class="card card--faq" id="faq" style="--i:2" aria-labelledby="faq-title">
+          <div class="card__tab">
+            <h3><span class="card__n">03.</span><span id="faq-title" data-i18n="faq.title">Before we begin.</span></h3>
+            <span class="card__count">03 / 03</span>
+          </div>
+          <div class="card__body">
+            <div class="card__col card__col--a">
+              <p class="card__label" data-i18n="c.about">About</p>
+              <p class="card__meta card__meta--on" data-i18n="faq.intro">Process, timing, files and payment.</p>
             </div>
-            <div class="copyright mono muted">
-                <span>© 2026 NIVES STUDIO</span>
+            <div class="card__col card__col--bc">
+              <p class="card__label"><span data-i18n="c.questions">Questions</span> <span class="card__qty">(09)</span></p>
+              <div class="faq__list">
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">01</span><span data-i18n="q1">How does the creative process work?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a1">It starts with a conversation and a short questionnaire. From there: research and creative direction, design concepts, refinements and, finally, guidelines and files. You see the thinking at every stage, not only the result.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">02</span><span data-i18n="q2">How long does a brand identity take?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a2">Usually 3–5 weeks, depending on scope and on how quickly feedback comes back. You’ll get a clear schedule with the proposal.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">03</span><span data-i18n="q3">Can I customise the Signature Package?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a3">Yes. The package is a starting point: items can be added or left out, and graphic design pieces can be folded into the same project.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">04</span><span data-i18n="q4">Can I book a single graphic design service?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a4">Of course. Any graphic design service can be booked on its own, working from your existing identity.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">05</span><span data-i18n="q5">How many rounds of refinements are included?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a5">Two rounds at each stage. If more are needed, they’re quoted before any extra work begins.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">06</span><span data-i18n="q6">Which files will I receive?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a6">Final files for print and digital (AI, PDF, SVG and PNG), organised by use, plus your brand guidelines. Usage rights are transferred once the final payment is made.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">07</span><span data-i18n="q7">How does payment work?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a7">50% to begin and the balance before the final files are delivered. International projects are invoiced in US dollars; projects in Brazil, in reais.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">08</span><span data-i18n="q8">Do you work with international clients?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a8">Yes. Most of the work happens remotely, in English or Portuguese, across time zones.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span class="faq__n">09</span><span data-i18n="q9">How do we start?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p class="faq__a" data-i18n="a9">Send an enquiry by email. I’ll reply within two business days with a few questions and the next steps.</p>
+            </details>
+              </div>
             </div>
-        </div>
-    </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
-    <script src="script.js"></script>
+  <!-- FOOTER (ref. ondermeier.com) -->
+  <footer class="footer" id="contact">
+    <div class="footer__cols grid">
+      <p class="footer__disc"><span data-i18n="f.studio">Studio Nives © 2026</span><br><span data-i18n="f.indep">Independent graphic design.</span><br><span data-i18n="f.where">Brazil — Worldwide.</span></p>
+      <h2 class="footer__invite"><span data-i18n="ct.title">What are you working on?</span><br><span data-i18n="ct.intro">Tell me a little about your project.</span></h2>
+      <ul class="footer__social">
+        <!-- LINKS: coloque aqui os endereços reais -->
+        <li><a href="#" data-todo>Instagram</a></li>
+        <li><a href="#" data-todo>Behance</a></li>
+      </ul>
+      <div class="footer__act">
+        <p class="footer__status" data-i18n="ct.status">Currently booking from February 2027.</p>
+        <p class="footer__links">
+          <a href="mailto:hello@nives.studio?subject=Project%20enquiry" data-i18n="ct.send">Send an enquiry ↗</a>
+          <a href="mailto:hello@nives.studio">hello@nives.studio</a>
+        </p>
+      </div>
+      <a class="footer__top" href="#top" data-i18n="f.top">Top ↑</a>
+    </div>
+    <p class="footer__word" aria-hidden="true"><span data-fit-word>Studio Nives</span></p>
+  </footer>
+
+  <!-- status fixo do estúdio (some quando o footer aparece) -->
+  <div class="live-pill" data-pill aria-hidden="true">
+    <span class="live__dot"></span>
+    <span class="live-pill__where" data-i18n="f.country">Brazil</span>
+    <time data-clock-short>--:--</time>
+    <span class="live-pill__state" data-pill-state></span>
+  </div>
+
+  <script src="script.js?v=1796419405"></script>
 </body>
-
 </html>
