@@ -44,11 +44,98 @@ body {
   text-transform: uppercase;
   -webkit-font-smoothing: antialiased;
 }
-/* textura de grão (ref. Earthe): por cima de tudo, inclusive das fotos */
-body::after {
-  content: ""; position: fixed; inset: -50%; z-index: 100; pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .2  0 0 0 1.1 -.35'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
-  opacity: .32;
+/* =========================================================
+   PELÍCULA (trazida do site antigo, nives.studio)
+   Grão que se redesenha, poeira parada, riscos que passam,
+   vinheta nas bordas e uma leve tremulação de luz.
+   Tudo fixo, em multiply e sem receber clique.
+   ========================================================= */
+.film > div { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+
+/* 1. grão: deslocamentos em px inteiros, sem emenda em telas Retina */
+.film__noise {
+  z-index: 9999; opacity: .26;
+  background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="n"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/%3E%3CfeColorMatrix type="saturate" values="0"/%3E%3CfeComponentTransfer%3E%3CfeFuncA type="linear" slope="1.9" intercept="-0.30"/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23n)"/%3E%3C/svg%3E');
+  background-size: 140px 140px;
+  animation: grain .5s steps(1) infinite;
+}
+@keyframes grain {
+  0%   { background-position:    0px    0px; }
+  10%  { background-position:  -37px  -53px; }
+  20%  { background-position:  -71px   29px; }
+  30%  { background-position:   43px  -67px; }
+  40%  { background-position:  -19px   77px; }
+  50%  { background-position:  -83px  -31px; }
+  60%  { background-position:   61px   47px; }
+  70%  { background-position:  -47px   63px; }
+  80%  { background-position:   29px  -41px; }
+  90%  { background-position:  -59px   17px; }
+  100% { background-position:    0px    0px; }
+}
+
+/* 2. poeira parada + riscos de película que passam */
+.film__specks {
+  z-index: 9997; opacity: .7;
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(10,10,10,.55) .6px, transparent .7px),
+    radial-gradient(circle at 71% 8%,  rgba(10,10,10,.45) .7px, transparent .8px),
+    radial-gradient(circle at 38% 64%, rgba(10,10,10,.5)  .6px, transparent .7px),
+    radial-gradient(circle at 88% 47%, rgba(10,10,10,.45) .8px, transparent .9px),
+    radial-gradient(circle at 55% 91%, rgba(10,10,10,.45) .6px, transparent .7px);
+  background-size: 300px 300px, 430px 430px, 260px 260px, 510px 510px, 380px 380px;
+}
+.film__specks::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background-image:
+    linear-gradient(90deg, transparent 21%, rgba(10,10,10,.30) 21%, rgba(10,10,10,.30) calc(21% + 1px), transparent calc(21% + 1px)),
+    linear-gradient(90deg, transparent 67%, rgba(10,10,10,.20) 67%, rgba(10,10,10,.20) calc(67% + 1px), transparent calc(67% + 1px));
+  animation: scratch 11s steps(1) infinite;
+}
+@keyframes scratch {
+  0%, 100% { opacity: 0; transform: translateX(0); }
+  2%  { opacity: .85; transform: translateX(-2vw); }
+  4%  { opacity: 0; }
+  38% { opacity: 0; transform: translateX(6vw); }
+  40% { opacity: .6; transform: translateX(6vw); }
+  41% { opacity: 0; }
+  73% { opacity: 0; transform: translateX(-9vw); }
+  75% { opacity: .7; transform: translateX(-9vw); }
+  78% { opacity: 0; }
+}
+
+/* 3. vinheta */
+.film__vignette {
+  z-index: 9996;
+  background: radial-gradient(125% 105% at 50% 48%, transparent 42%, rgba(10,10,10,.05) 66%, rgba(10,10,10,.14) 85%, rgba(10,10,10,.26) 100%);
+}
+
+/* 4. a lâmpada do projetor nunca é perfeitamente estável */
+.film__flicker { z-index: 9995; background: rgba(10,10,10,.04); opacity: 0; animation: flicker 5.5s steps(1) infinite; }
+@keyframes flicker {
+  0%, 100% { opacity: 0; }
+  3% { opacity: .6; }  5% { opacity: 0; }
+  27% { opacity: 0; } 28% { opacity: .35; } 30% { opacity: 0; }
+  54% { opacity: 0; } 55% { opacity: .8; } 56% { opacity: .15; } 58% { opacity: .5; } 60% { opacity: 0; }
+  84% { opacity: 0; } 85% { opacity: .4; } 87% { opacity: 0; }
+}
+
+/* hero: o quadro "balança" de leve, como filme passando no projetor */
+.lockup { animation: gate-weave 6.1s steps(1) infinite; }
+.lockup__kicker, .lockup__name, .lockup__grid { animation: gate-jitter .83s steps(1) infinite; }
+@keyframes gate-weave {
+  0% { transform: translate(0, 0); }      9% { transform: translate(1px, 0); }
+  18% { transform: translate(1px, 1px); }  27% { transform: translate(0, 1px); }
+  36% { transform: translate(-1px, 1px); } 45% { transform: translate(-1px, 0); }
+  54% { transform: translate(0, -1px); }   63% { transform: translate(1px, -1px); }
+  72% { transform: translate(0, 0); }      81% { transform: translate(-1px, -1px); }
+  90% { transform: translate(0, 1px); }    100% { transform: translate(0, 0); }
+}
+@keyframes gate-jitter {
+  0%, 43% { transform: translate(0, 0); }
+  45% { transform: translate(0, 1px); }
+  52% { transform: translate(0, 0); }
+  86% { transform: translate(-1px, 0); }
+  92%, 100% { transform: translate(0, 0); }
 }
 
 h1, p, ul { margin: 0; padding: 0; font-weight: 400; font-size: inherit; }
@@ -538,5 +625,7 @@ a.roll-u { text-decoration: none; background: linear-gradient(currentColor, curr
   .live__status.is-open .live__dot, .live-pill.is-open .live__dot { animation: none; }
   .live-pill { transition: none; }
   .roll span span { transition: none; }
+  .film__noise, .lockup, .lockup__kicker, .lockup__name, .lockup__grid { animation: none; }
+  .film__specks::after, .film__flicker { animation: none; opacity: 0; }
   .strip__track { animation: none; }
 }
