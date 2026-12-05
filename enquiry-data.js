@@ -27,7 +27,7 @@
    ========================================================= */
 
 const ENQ_CONFIG = {
-  accessKey: "YOUR_ACCESS_KEY_HERE",
+  accessKey: "473c75d4-8eaf-4759-a453-7a72938c9586",
   endpoint: "https://api.web3forms.com/submit",
   privacyUrl: "../privacy/",
   studioEmail: "hello@nives.studio",
