@@ -3,227 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Studio Nives — Visual identity & graphic design</title>
-  <meta name="description" content="Studio Nives is an independent graphic design studio from Brazil: brand identity and graphic design for clients worldwide.">
+  <title>Studio Nives — Brand identity & graphic design</title>
+  <meta name="description" content="Studio Nives is an independent graphic design studio from Brazil: brand identity and graphic design across print and digital, for clients worldwide.">
+  <link rel="canonical" href="https://nives.studio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Studio Nives">
+  <meta property="og:title" content="Studio Nives — Brand identity & graphic design">
+  <meta property="og:description" content="An independent studio for brand identity and graphic design, across print and digital.">
+  <meta property="og:url" content="https://nives.studio/">
+  <meta property="og:image" content="https://nives.studio/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e7e8e5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/mynerve-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1796419834">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script>/* antes da primeira pintura: transição de entrada + estados iniciais do movimento.
+       Se motion.js não carregar em 3 s, tudo aparece normalmente. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("motion");
+      try { if (sessionStorage.getItem("nives-curtain") === "1") r.classList.add("curtain-in"); } catch (e) {}
+      setTimeout(function () { if (!window.__motionReady) r.classList.remove("motion", "curtain-in"); }, 3000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
-  <!-- película: grão, poeira, riscos, vinheta e tremulação (ref. site antigo) -->
   <div class="film" aria-hidden="true"><div class="film__flicker"></div><div class="film__vignette"></div><div class="film__specks"></div><div class="film__noise"></div></div>
+  <div class="curtain" aria-hidden="true"><span class="curtain__mark">S /N</span></div>
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
-  <!-- ================= HEADER =================
-       Grid de 12 colunas, as mesmas do rodapé do hero -->
-  <header class="header grid">
-    <a class="header__mark" href="#top" aria-label="Studio Nives">S /N</a>
-
-    <p class="header__contact">
-      <span data-i18n="h.commissions">Commissions &amp; correspondence</span><br>
-      <a href="mailto:hello@nives.studio">E. hello@nives.studio</a>
-    </p>
-
-    <nav class="header__nav" aria-label="Main">
-      <a href="#work" data-i18n="nav.work">Work</a>
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-
-    <p class="header__about" data-i18n="h.about">An independent studio for brand identity and graphic design, across print and digital.</p>
-
-    <div class="header__lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+  <!-- ================= HEADER ================= -->
+  <header class="header" data-header>
+    <div class="header__inner grid">
+      <a class="header__mark" href="#top" aria-label="Studio Nives — top">S /N</a>
+      <p class="header__contact">
+        <span data-i18n="h.commissions">Commissions &amp; correspondence</span><br>
+        <a href="mailto:hello@nives.studio">E. hello@nives.studio</a>
+      </p>
+      <nav class="header__nav" aria-label="Main">
+        <a href="#work" data-nav="work" data-i18n="nav.work">Work</a>
+        <a href="#services" data-nav="services" data-i18n="nav.services">Services</a>
+        <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <p class="header__about" data-i18n="h.about">An independent studio for brand identity and graphic design, across print and digital.</p>
+      <div class="header__lang lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+      <button type="button" class="header__menu" data-menu-open aria-expanded="false" aria-controls="menu"><span data-i18n="nav.menu">Menu</span></button>
     </div>
   </header>
 
-  <main>
+  <!-- menu do celular -->
+  <div class="menu" id="menu" data-menu hidden>
+    <div class="menu__top grid">
+      <span class="menu__mark">S /N</span>
+      <button type="button" class="menu__close" data-menu-close><span data-i18n="nav.close">Close</span></button>
+    </div>
+    <nav class="menu__nav" aria-label="Main">
+      <a href="#work" data-menu-link><span class="menu__n">01</span><span data-i18n="nav.work">Work</span></a>
+      <a href="#services" data-menu-link><span class="menu__n">02</span><span data-i18n="nav.services">Services</span></a>
+      <a href="#faq" data-menu-link><span class="menu__n">03</span><span data-i18n="nav.faq">FAQ</span></a>
+      <a href="#contact" data-menu-link><span class="menu__n">04</span><span data-i18n="nav.contact">Contact</span></a>
+    </nav>
+    <div class="menu__foot grid">
+      <a href="mailto:hello@nives.studio">hello@nives.studio</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero" id="top" aria-label="Studio Nives">
+      <span class="reg reg--tl" aria-hidden="true"></span><span class="reg reg--tr" aria-hidden="true"></span>
+      <span class="reg reg--bl" aria-hidden="true"></span><span class="reg reg--br" aria-hidden="true"></span>
       <div class="lockup">
         <p class="lockup__kicker" data-i18n="hero.kicker">Studio</p>
-        <h1 class="lockup__name" data-fit-name>S /NIVES</h1>
-        <ul class="lockup__grid" data-fit-grid>
-          <li data-i18n="hero.t1">Brand identity</li>
-          <li data-i18n="hero.t2">Graphic design</li>
-          <li data-i18n="hero.t3">Editorial</li>
-          <li data-i18n="hero.t4">Packaging</li>
-          <li data-i18n="hero.t5">Print</li>
-          <li data-i18n="hero.t6">Digital</li>
-          <li>Brasil</li>
-          <li aria-hidden="true">/</li>
-          <li data-i18n="hero.t7">Worldwide</li>
+        <h1 class="lockup__name" data-reveal="title"><span class="rv"><span class="rv__in">S /NIVES</span></span></h1>
+        <ul class="lockup__grid">
+          <li data-i18n="hero.t1">Brand identity</li><li data-i18n="hero.t2">Graphic design</li><li data-i18n="hero.t3">Editorial</li>
+          <li data-i18n="hero.t4">Packaging</li><li data-i18n="hero.t5">Print</li><li data-i18n="hero.t6">Digital</li>
+          <li>Brasil</li><li aria-hidden="true">/</li><li data-i18n="hero.t7">Worldwide</li>
         </ul>
       </div>
-
     </section>
 
-    <!-- PROJETOS — faixa contínua (ref. ondermeier.com) -->
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="work__head grid">
-        <h2 class="work__title" id="work-title" data-i18n="work.title">Selected work</h2>
-        <span class="work__count">(04)</span>
-        <span class="work__note" data-i18n="work.note">Provisional images</span>
+    <!-- ================= WORK: Grid / Index ================= -->
+    <section class="work" id="work" aria-labelledby="work-title" data-section="work">
+      <div class="sec-head grid">
+        <span class="sec-head__n">(01)</span>
+        <h2 class="sec-head__title" id="work-title" data-reveal="title"><span class="rv"><span class="rv__in" data-i18n="work.title">Selected work</span></span></h2>
+        <p class="sec-head__meta"><span>(04)</span> <span class="muted" data-i18n="work.note">Provisional images</span></p>
+        <div class="view-toggle" role="group" aria-label="View" data-i18n-attr="aria-label:work.view">
+          <button type="button" data-view="grid" aria-pressed="true" data-i18n="work.grid">Grid</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-view="index" aria-pressed="false" data-i18n="work.index">Index</button>
+        </div>
       </div>
 
-      <div class="strip" data-strip>
-        <ul class="strip__track" data-strip-track>
-          <!-- IMAGENS PROVISÓRIAS: fotos livres do Unsplash (carregadas da internet). Sem internet, aparecem os mockups de assets/work/.
-               Para usar as fotos reais: salve em assets/work/ e troque o src de cada <img> por assets/work/nome.jpg -->
-          <li class="tile"><a href="project.html?p=margem" class="tile__link">
-            <img src="https://images.unsplash.com/photo-1669060699449-3d6ff88006a8?w=900&amp;h=1200&amp;fit=crop&amp;q=80&amp;auto=format" onerror="this.onerror=null;this.src='assets/work/margem.jpg'" alt="Margem" width="900" height="1200" loading="lazy" decoding="async">
-            <span class="tile__cap"><span>01</span><span>Margem</span></span>
-          </a></li>
-          <li class="tile"><a href="project.html?p=stoop" class="tile__link">
-            <img src="https://images.unsplash.com/photo-1610458034932-dc165f29499e?w=900&amp;h=1200&amp;fit=crop&amp;q=80&amp;auto=format" onerror="this.onerror=null;this.src='assets/work/stoop.jpg'" alt="STOOP" width="900" height="1200" loading="lazy" decoding="async">
-            <span class="tile__cap"><span>02</span><span>STOOP</span></span>
-          </a></li>
-          <li class="tile"><a href="project.html?p=ladeira" class="tile__link">
-            <img src="https://images.unsplash.com/photo-1595434091143-b375ced5fe5c?w=900&amp;h=1200&amp;fit=crop&amp;q=80&amp;auto=format" onerror="this.onerror=null;this.src='assets/work/ladeira.jpg'" alt="Ladeira" width="900" height="1200" loading="lazy" decoding="async">
-            <span class="tile__cap"><span>03</span><span>Ladeira</span></span>
-          </a></li>
-          <li class="tile"><a href="project.html?p=media-tarde" class="tile__link">
-            <img src="https://images.unsplash.com/photo-1686431984547-3f46779ba98e?w=900&amp;h=1200&amp;fit=crop&amp;q=80&amp;auto=format" onerror="this.onerror=null;this.src='assets/work/media-tarde.jpg'" alt="Media Tarde" width="900" height="1200" loading="lazy" decoding="async">
-            <span class="tile__cap"><span>04</span><span>Media Tarde</span></span>
-          </a></li>
-        </ul>
-      </div>
-
-      <div class="work__foot">
-        <a href="project.html?p=margem" class="work__all" data-i18n="work.all">See all projects</a>
+      <div class="work__views" data-views>
+        <div class="works grid" data-grid></div>
+        <div class="windex grid" data-index hidden>
+          <div class="windex__list" role="list" data-index-list></div>
+          <div class="windex__preview" aria-hidden="true" data-preview></div>
+        </div>
+        <noscript>
+          <ul class="grid"><li><a href="project.html?p=margem">01 Margem</a></li><li><a href="project.html?p=stoop">02 STOOP</a></li><li><a href="project.html?p=ladeira">03 Ladeira</a></li><li><a href="project.html?p=media-tarde">04 Media Tarde</a></li></ul>
+        </noscript>
       </div>
     </section>
-    <!-- SERVIÇOS + FAQ — cards que empilham ao rolar (stacking scroll) -->
-    <section class="services" id="services" aria-labelledby="services-title">
-      <div class="sec__head grid">
-        <h2 class="sec__title" id="services-title" data-i18n="sv.title">What I do</h2>
-        <span class="sec__label" data-i18n="sv.label">Services</span>
-      </div>
 
-      <div class="stack">
-        <article class="card" style="--i:0">
-          <div class="card__tab">
-            <h3><span class="card__n">01.</span><span data-i18n="sv1.name">Brand Identity</span></h3>
-            <span class="card__count">01 / 03</span>
-          </div>
-          <div class="card__body">
-            <div class="card__col card__col--a">
-              <p class="card__label" data-i18n="c.package">Package</p>
-              <p class="card__pkg" data-i18n="sv1.pkg">The Signature Package</p>
-              <p class="card__meta"><span data-i18n="sv1.time">Timeline — 3–5 weeks.</span><br><span data-i18n="sv1.note">Additional graphic design services can be incorporated into the package.</span></p>
-            </div>
-            <div class="card__col card__col--b">
-              <p class="card__label" data-i18n="c.overview">Overview</p>
-              <p class="card__lead" data-i18n="sv1.lead">A visual identity built from the ground up, bringing together research, creative direction and a cohesive graphic system.</p>
-            </div>
-            <div class="card__col card__col--c">
-              <p class="card__label"><span data-i18n="sv1.inc">Included</span> <span class="card__qty">(10)</span></p>
-              <ol class="card__list"><li data-i18n="sv1.i1">Brand discovery &amp; research</li><li data-i18n="sv1.i2">Creative direction &amp; moodboard</li><li data-i18n="sv1.i3">Logo system</li><li data-i18n="sv1.i4">Colour palette</li><li data-i18n="sv1.i5">Typography system</li><li data-i18n="sv1.i6">Graphic elements &amp; patterns</li><li data-i18n="sv1.i7">Photography direction</li><li data-i18n="sv1.i8">Brand presentation &amp; mockups</li><li data-i18n="sv1.i9">Brand guidelines</li><li data-i18n="sv1.i10">Final brand assets</li></ol>
-            </div>
-          </div>
-        </article>
+    <!-- ================= SERVICES (split com coluna fixa) ================= -->
+    <section class="split services" id="services" aria-labelledby="services-title" data-section="services">
+      <div class="split__inner grid">
+        <aside class="split__side">
+          <span class="sec-head__n">(02)</span>
+          <h2 class="sec-head__title" id="services-title" data-reveal="title"><span class="rv"><span class="rv__in" data-i18n="sv.title">What I do</span></span></h2>
+          <p class="split__label muted" data-i18n="sv.label">Services</p>
+          <ol class="split__index" data-svc-index>
+            <li><a href="#svc-identity" data-svc-link="svc-identity"><span>01</span><span data-i18n="sv1.name">Brand Identity</span></a></li>
+            <li><a href="#svc-graphic" data-svc-link="svc-graphic"><span>02</span><span data-i18n="sv2.name">Graphic Design</span></a></li>
+          </ol>
+        </aside>
 
-        <article class="card" style="--i:1">
-          <div class="card__tab">
-            <h3><span class="card__n">02.</span><span data-i18n="sv2.name">Graphic Design</span></h3>
-            <span class="card__count">02 / 03</span>
-          </div>
-          <div class="card__body">
-            <div class="card__col card__col--a">
-              <p class="card__label" data-i18n="c.format">Format</p>
-              <p class="card__meta card__meta--on" data-i18n="sv2.note">Available independently or as additions to the Signature Package.</p>
-            </div>
-            <div class="card__col card__col--b">
-              <p class="card__label" data-i18n="c.overview">Overview</p>
-              <p class="card__lead" data-i18n="sv2.lead">Design across print and digital, from individual pieces to complete collections of branded materials.</p>
-            </div>
-            <div class="card__col card__col--c">
-              <p class="card__label"><span data-i18n="sv2.inc">Disciplines</span> <span class="card__qty">(05)</span></p>
-              <ol class="card__list"><li data-i18n="sv2.i1">Stationery &amp; brand collateral</li><li data-i18n="sv2.i2">Editorial design</li><li data-i18n="sv2.i3">Print design</li><li data-i18n="sv2.i4">Packaging design</li><li data-i18n="sv2.i5">Digital design</li></ol>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card--faq" id="faq" style="--i:2" aria-labelledby="faq-title">
-          <div class="card__tab">
-            <h3><span class="card__n">03.</span><span id="faq-title" data-i18n="faq.title">Before we begin.</span></h3>
-            <span class="card__count">03 / 03</span>
-          </div>
-          <div class="card__body">
-            <div class="card__col card__col--a">
-              <p class="card__label" data-i18n="c.about">About</p>
-              <p class="card__meta card__meta--on" data-i18n="faq.intro">Process, timing, files and payment.</p>
-            </div>
-            <div class="card__col card__col--bc">
-              <p class="card__label"><span data-i18n="c.questions">Questions</span> <span class="card__qty">(09)</span></p>
-              <div class="faq__list">
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">01</span><span data-i18n="q1">How does the creative process work?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a1">It starts with a conversation and a short questionnaire. From there: research and creative direction, design concepts, refinements and, finally, guidelines and files. You see the thinking at every stage, not only the result.</p>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">02</span><span data-i18n="q2">How long does a brand identity take?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a2">Usually 3–5 weeks, depending on scope and on how quickly feedback comes back. You’ll get a clear schedule with the proposal.</p>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">03</span><span data-i18n="q3">Can I customise the Signature Package?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a3">Yes. The package is a starting point: items can be added or left out, and graphic design pieces can be folded into the same project.</p>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">04</span><span data-i18n="q4">Can I book a single graphic design service?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a4">Of course. Any graphic design service can be booked on its own, working from your existing identity.</p>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">05</span><span data-i18n="q5">How many rounds of refinements are included?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a5">Two rounds at each stage. If more are needed, they’re quoted before any extra work begins.</p>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">06</span><span data-i18n="q6">Which files will I receive?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a6">Final files for print and digital (AI, PDF, SVG and PNG), organised by use, plus your brand guidelines. Usage rights are transferred once the final payment is made.</p>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">07</span><span data-i18n="q7">How does payment work?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a7">50% to begin and the balance before the final files are delivered. International projects are invoiced in US dollars; projects in Brazil, in reais.</p>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">08</span><span data-i18n="q8">Do you work with international clients?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a8">Yes. Most of the work happens remotely, in English or Portuguese, across time zones.</p>
-            </details>
-            <details class="faq__item">
-              <summary class="faq__q"><span class="faq__n">09</span><span data-i18n="q9">How do we start?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-              <p class="faq__a" data-i18n="a9">Send an enquiry by email. I’ll reply within two business days with a few questions and the next steps.</p>
-            </details>
+        <div class="split__main">
+          <article class="svc" id="svc-identity" data-svc>
+            <header class="svc__head">
+              <span class="svc__n">01</span>
+              <h3 class="svc__name" data-i18n="sv1.name">Brand Identity</h3>
+            </header>
+            <div class="svc__body">
+              <div class="svc__text">
+                <p class="svc__pkg" data-i18n="sv1.pkg">The Signature Package</p>
+                <p class="svc__lead" data-i18n="sv1.lead">A visual identity built from the ground up, bringing together research, creative direction and a cohesive graphic system.</p>
+                <dl class="svc__meta">
+                  <div><dt data-i18n="sv1.timeL">Timeline</dt><dd data-i18n="sv1.time">3–5 weeks</dd></div>
+                </dl>
+                <p class="svc__note" data-i18n="sv1.note">Additional graphic design services can be incorporated into the package.</p>
+                <a class="arrow-link" href="enquiry/?service=identity"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <div class="svc__list">
+                <p class="label"><span data-i18n="sv1.inc">Included</span> <span class="muted">(10)</span></p>
+                <ol class="numlist">
+                  <li data-i18n="sv1.i1">Brand discovery &amp; research</li><li data-i18n="sv1.i2">Creative direction &amp; moodboard</li>
+                  <li data-i18n="sv1.i3">Logo system</li><li data-i18n="sv1.i4">Colour palette</li><li data-i18n="sv1.i5">Typography system</li>
+                  <li data-i18n="sv1.i6">Graphic elements &amp; patterns</li><li data-i18n="sv1.i7">Photography direction</li>
+                  <li data-i18n="sv1.i8">Brand presentation &amp; mockups</li><li data-i18n="sv1.i9">Brand guidelines</li><li data-i18n="sv1.i10">Final brand assets</li>
+                </ol>
               </div>
             </div>
+          </article>
+
+          <article class="svc" id="svc-graphic" data-svc>
+            <header class="svc__head">
+              <span class="svc__n">02</span>
+              <h3 class="svc__name" data-i18n="sv2.name">Graphic Design</h3>
+            </header>
+            <div class="svc__body">
+              <div class="svc__text">
+                <p class="svc__lead" data-i18n="sv2.lead">Design across print and digital, from individual pieces to complete collections of branded materials.</p>
+                <p class="svc__note" data-i18n="sv2.note">Available independently or as additions to the Signature Package.</p>
+                <a class="arrow-link" href="enquiry/?service=graphic"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <div class="svc__list">
+                <p class="label"><span data-i18n="sv2.inc">Disciplines</span> <span class="muted">(05)</span></p>
+                <div class="acc acc--disc" data-disciplines><!-- montado a partir de data.js --></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="split faq" id="faq" aria-labelledby="faq-title" data-section="services">
+      <div class="split__inner grid">
+        <aside class="split__side">
+          <span class="sec-head__n">(03)</span>
+          <h2 class="sec-head__title" id="faq-title" data-reveal="title"><span class="rv"><span class="rv__in" data-i18n="faq.title">Before we begin.</span></span></h2>
+          <p class="split__label muted" data-i18n="faq.intro">Process, timing, files and payment.</p>
+        </aside>
+        <div class="split__main">
+          <div class="acc acc--faq" data-acc-single>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">01</span><span data-i18n="q1">How does the creative process work?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a1">It starts with a conversation and a short questionnaire. From there: research and creative direction, design concepts, refinements and, finally, guidelines and files. You see the thinking at every stage, not only the result.</p></div></details>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">02</span><span data-i18n="q2">How long does a brand identity take?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a2">Usually 3–5 weeks, depending on scope and on how quickly feedback comes back. You’ll get a clear schedule with the proposal.</p></div></details>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">03</span><span data-i18n="q3">Can I customise the Signature Package?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a3">Yes. The package is a starting point: items can be added or left out, and graphic design pieces can be folded into the same project.</p></div></details>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">04</span><span data-i18n="q4">Can I book a single graphic design service?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a4">Of course. Any graphic design service can be booked on its own, working from your existing identity.</p></div></details>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">05</span><span data-i18n="q5">How many rounds of refinements are included?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a5">Two rounds at each stage. If more are needed, they’re quoted before any extra work begins.</p></div></details>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">06</span><span data-i18n="q6">Which files will I receive?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a6">Final files for print and digital (AI, PDF, SVG and PNG), organised by use, plus your brand guidelines. Usage rights are transferred once the final payment is made.</p></div></details>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">07</span><span data-i18n="q7">How does payment work?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a7">50% to begin and the balance before the final files are delivered. International projects are invoiced in US dollars; projects in Brazil, in reais.</p></div></details>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">08</span><span data-i18n="q8">Do you work with international clients?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a8">Yes. Most of the work happens remotely, in English or Portuguese, across time zones.</p></div></details>
+            <details class="acc__item"><summary class="acc__q"><span class="acc__n">09</span><span data-i18n="q9">How do we start?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a9">Start a project through the enquiry page. I’ll reply within two business days with a few questions and the next steps.</p></div></details>
           </div>
-        </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER (ref. ondermeier.com) -->
-  <footer class="footer" id="contact">
+  <!-- ================= FOOTER / CONTACT (revelado por baixo do conteúdo) ================= -->
+  <footer class="footer" id="contact" data-footer data-section="contact">
     <div class="footer__cols grid">
-      <p class="footer__disc"><span data-i18n="f.studio">Studio Nives © 2026</span><br><span data-i18n="f.indep">Independent graphic design.</span><br><span data-i18n="f.where">Brazil — Worldwide.</span></p>
-      <h2 class="footer__invite"><span data-i18n="ct.title">What are you working on?</span><br><span data-i18n="ct.intro">Tell me a little about your project.</span></h2>
-      <ul class="footer__social">
-        <!-- LINKS: coloque aqui os endereços reais -->
-        <li><a href="#" data-todo>Instagram</a></li>
-        <li><a href="#" data-todo>Behance</a></li>
-      </ul>
-      <div class="footer__act">
-        <p class="footer__status" data-i18n="ct.status">Currently booking from February 2027.</p>
-        <p class="footer__links">
-          <a href="mailto:hello@nives.studio?subject=Project%20enquiry" data-i18n="ct.send">Send an enquiry ↗</a>
-          <a href="mailto:hello@nives.studio">hello@nives.studio</a>
-        </p>
+      <span class="sec-head__n footer__n">(04)</span>
+      <h2 class="footer__invite" data-reveal="title"><span class="rv"><span class="rv__in"><span data-i18n="ct.title">What are you working on?</span><br><span data-i18n="ct.intro">Tell me a little about your project.</span></span></span></h2>
+      <div class="footer__cta">
+        <a class="btn-start" href="enquiry/"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="muted" data-i18n="ct.status">Currently booking from February 2027.</p>
       </div>
+      <div class="footer__mail">
+        <p class="label muted" data-i18n="ct.email">Email</p>
+        <p class="copy-mail"><a href="mailto:hello@nives.studio">hello@nives.studio</a> <button type="button" class="copy-btn" data-copy="hello@nives.studio"><span data-copy-label data-i18n="ct.copy">Copy</span></button></p>
+        <span class="sr-only" aria-live="polite" data-copy-live></span>
+      </div>
+      <div class="footer__social">
+        <p class="label muted" data-i18n="ct.follow">Elsewhere</p>
+        <!-- LINKS: coloque aqui os endereços reais -->
+        <ul><li><a href="#" data-todo>Instagram</a></li><li><a href="#" data-todo>Behance</a></li></ul>
+      </div>
+      <p class="footer__studio"><span data-i18n="f.studio">Studio Nives © 2026</span><br><span data-i18n="f.indep">Independent graphic design.</span><br><span data-i18n="f.where">Brazil — Worldwide.</span></p>
+      <p class="footer__legal"><a href="privacy/" data-i18n="f.privacy">Privacy</a></p>
       <a class="footer__top" href="#top" data-i18n="f.top">Top ↑</a>
     </div>
     <p class="footer__word" aria-hidden="true"><span data-fit-word>Studio Nives</span></p>
   </footer>
 
-  <!-- status fixo do estúdio (some quando o footer aparece) -->
+  <!-- status do estúdio (fixo; some quando o footer aparece) -->
   <div class="live-pill" data-pill aria-hidden="true">
     <span class="live__dot"></span>
     <span class="live-pill__where" data-i18n="f.country">Brazil</span>
@@ -231,6 +238,9 @@
     <span class="live-pill__state" data-pill-state></span>
   </div>
 
-  <script src="script.js?v=1796419834"></script>
+  <script src="data.js?v=2" defer></script>
+  <script src="translations.js?v=2" defer></script>
+  <script src="script.js?v=2" defer></script>
+  <script src="motion.js?v=2" defer></script>
 </body>
 </html>

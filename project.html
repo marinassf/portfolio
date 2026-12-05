@@ -4,63 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project — Studio Nives</title>
-  <meta name="description" content="Studio Nives is an independent graphic design studio from Brazil: brand identity and graphic design for clients worldwide.">
+  <meta name="description" content="Studio Nives is an independent graphic design studio from Brazil: brand identity and graphic design across print and digital, for clients worldwide.">
+  <link rel="canonical" href="https://nives.studio/project" data-canonical>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Studio Nives">
+  <meta property="og:title" content="Studio Nives — Brand identity & graphic design">
+  <meta property="og:description" content="An independent studio for brand identity and graphic design, across print and digital.">
+  <meta property="og:url" content="https://nives.studio/project">
+  <meta property="og:image" content="https://nives.studio/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e7e8e5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/mynerve-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1796419834">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script>/* antes da primeira pintura: transição de entrada + estados iniciais do movimento.
+       Se motion.js não carregar em 3 s, tudo aparece normalmente. */
+    (function (r) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("motion");
+      try { if (sessionStorage.getItem("nives-curtain") === "1") r.classList.add("curtain-in"); } catch (e) {}
+      setTimeout(function () { if (!window.__motionReady) r.classList.remove("motion", "curtain-in"); }, 3000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
-  <!-- película: grão, poeira, riscos, vinheta e tremulação (ref. site antigo) -->
   <div class="film" aria-hidden="true"><div class="film__flicker"></div><div class="film__vignette"></div><div class="film__specks"></div><div class="film__noise"></div></div>
+  <div class="curtain" aria-hidden="true"><span class="curtain__mark">S /N</span></div>
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
-  <!-- ================= HEADER =================
-       Grid de 12 colunas, as mesmas do rodapé do hero -->
-  <header class="header grid">
-    <a class="header__mark" href="index.html" aria-label="Studio Nives">S /N</a>
-
-    <p class="header__contact">
-      <span data-i18n="h.commissions">Commissions &amp; correspondence</span><br>
-      <a href="mailto:hello@nives.studio">E. hello@nives.studio</a>
-    </p>
-
-    <nav class="header__nav" aria-label="Main">
-      <a href="index.html#work" data-i18n="nav.work">Work</a>
-      <a href="index.html#services" data-i18n="nav.services">Services</a>
-      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-
-    <p class="header__about" data-i18n="h.about">An independent studio for brand identity and graphic design, across print and digital.</p>
-
-    <div class="header__lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+  <!-- ================= HEADER ================= -->
+  <header class="header" data-header>
+    <div class="header__inner grid">
+      <a class="header__mark" href="index.html" aria-label="Studio Nives — home">S /N</a>
+      <p class="header__contact">
+        <span data-i18n="h.commissions">Commissions &amp; correspondence</span><br>
+        <a href="mailto:hello@nives.studio">E. hello@nives.studio</a>
+      </p>
+      <nav class="header__nav" aria-label="Main">
+        <a href="index.html#work" data-nav="work" data-i18n="nav.work">Work</a>
+        <a href="index.html#services" data-nav="services" data-i18n="nav.services">Services</a>
+        <a href="index.html#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <p class="header__about" data-i18n="h.about">An independent studio for brand identity and graphic design, across print and digital.</p>
+      <div class="header__lang lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+      <button type="button" class="header__menu" data-menu-open aria-expanded="false" aria-controls="menu"><span data-i18n="nav.menu">Menu</span></button>
     </div>
   </header>
 
-  <main class="proj" id="top">
+  <!-- menu do celular -->
+  <div class="menu" id="menu" data-menu hidden>
+    <div class="menu__top grid">
+      <span class="menu__mark">S /N</span>
+      <button type="button" class="menu__close" data-menu-close><span data-i18n="nav.close">Close</span></button>
+    </div>
+    <nav class="menu__nav" aria-label="Main">
+      <a href="index.html#work" data-menu-link><span class="menu__n">01</span><span data-i18n="nav.work">Work</span></a>
+      <a href="index.html#services" data-menu-link><span class="menu__n">02</span><span data-i18n="nav.services">Services</span></a>
+      <a href="index.html#faq" data-menu-link><span class="menu__n">03</span><span data-i18n="nav.faq">FAQ</span></a>
+      <a href="index.html#contact" data-menu-link><span class="menu__n">04</span><span data-i18n="nav.contact">Contact</span></a>
+    </nav>
+    <div class="menu__foot grid">
+      <a href="mailto:hello@nives.studio">hello@nives.studio</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="proj">
+    <div class="proj__crumb grid">
+      <a class="proj__back" href="index.html#work" data-no-roll>← <span data-i18n="p.back">All projects</span></a>
+      <span class="proj__count" data-p="count"></span>
+    </div>
 
     <!-- título + ficha técnica -->
-    <section class="proj__intro">
-      <div class="proj__meta grid">
-        <h1 class="proj__name" data-p="name">&nbsp;</h1>
-        <div class="proj__field proj__field--type"><p class="proj__label" data-p="l.type">Project type</p><p data-p="type">&nbsp;</p></div>
-        <div class="proj__field proj__field--role"><p class="proj__label" data-p="l.role">Role</p><p data-p="role">&nbsp;</p></div>
-        <div class="proj__field proj__field--year"><p class="proj__label" data-p="l.year">Year</p><p data-p="year">&nbsp;</p></div>
-      </div>
-      <div class="proj__hero grid">
-        <p class="proj__desc" data-p="desc">&nbsp;</p>
-        <figure class="proj__heroimg"><img data-img="0" alt=""></figure>
-      </div>
-    </section>
+    <header class="proj__meta grid">
+      <h1 class="proj__name" data-p="name">&nbsp;</h1>
+      <dl class="proj__field"><dt data-i18n="p.type">Project type</dt><dd data-p="discipline">—</dd></dl>
+      <dl class="proj__field"><dt data-i18n="p.role">Role</dt><dd data-p="role">—</dd></dl>
+      <dl class="proj__field"><dt data-i18n="p.year">Year</dt><dd data-p="year">—</dd></dl>
+    </header>
+    <div class="proj__hero grid">
+      <p class="proj__desc" data-p="desc">&nbsp;</p>
+      <figure class="proj__cover"><div class="media" data-reveal="media"><img data-p-cover alt=""></div></figure>
+    </div>
 
-    <!-- blocos do projeto (texto · par de imagens · painel · carrossel) -->
+    <!-- blocos do projeto, montados a partir de data.js -->
     <div class="proj__blocks" data-blocks></div>
 
-    <!-- outros projetos -->
+    <!-- anterior / próximo -->
     <nav class="proj__next grid" aria-label="More projects" data-next></nav>
   </main>
 
-  <!-- footer reduzido (só nas páginas de projeto) -->
+  <!-- footer reduzido -->
   <footer class="footer footer--mini" id="contact">
     <div class="fmini grid">
       <ul class="fmini__links">
@@ -69,16 +110,15 @@
         <li><a href="#" data-todo>Instagram</a></li>
         <li><a href="#" data-todo>Behance</a></li>
       </ul>
-      <p class="fmini__cta">
+      <div class="fmini__cta">
         <span data-i18n="ct.title">What are you working on?</span>
-        <a href="mailto:hello@nives.studio?subject=Project%20enquiry" data-i18n="ct.send">Send an enquiry ↗</a>
-      </p>
-      <p class="fmini__copy"><span data-i18n="f.studio">Studio Nives © 2026</span><br><span data-i18n="f.where">Brazil — Worldwide.</span></p>
-      <a class="fmini__top" href="#" data-i18n="f.top">Top ↑</a>
+        <a class="arrow-link" href="enquiry/"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <p class="fmini__copy"><span data-i18n="f.studio">Studio Nives © 2026</span><br><span data-i18n="f.where">Brazil — Worldwide.</span><br><a href="privacy/" data-i18n="f.privacy">Privacy</a></p>
+      <a class="fmini__top" href="#main" data-i18n="f.top">Top ↑</a>
     </div>
   </footer>
 
-  <!-- status fixo do estúdio (some quando o footer aparece) -->
   <div class="live-pill" data-pill aria-hidden="true">
     <span class="live__dot"></span>
     <span class="live-pill__where" data-i18n="f.country">Brazil</span>
@@ -86,7 +126,10 @@
     <span class="live-pill__state" data-pill-state></span>
   </div>
 
-  <script src="projects.js?v=1796419834"></script>
-  <script src="script.js?v=1796419834"></script>
+  <script src="data.js?v=2" defer></script>
+  <script src="translations.js?v=2" defer></script>
+  <script src="project.js?v=2" defer></script>
+  <script src="script.js?v=2" defer></script>
+  <script src="motion.js?v=2" defer></script>
 </body>
 </html>

@@ -1,154 +1,303 @@
 /* =========================================================
    STUDIO NIVES — script.js
-   Etapa 1: idioma (EN/PT) + ajuste da assinatura do hero
+   Comportamento comum a todas as páginas:
+   idioma · header e seção ativa · menu do celular · projetos (grid/index) ·
+   accordions · copiar e-mail · links que rolam · relógio · footer revelado
+   Os dados vêm de data.js e translations.js.
    ========================================================= */
 (() => {
   "use strict";
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  document.documentElement.classList.add("js");
-
-  /* ---------- Textos em português (o inglês está no HTML) ---------- */
-  const PT = {
-    "h.commissions": "Projetos &amp; correspondência",
-    "h.about": "Um estúdio independente de identidade de marca e design gráfico, no impresso e no digital.",
-    "nav.work": "Projetos",
-    "nav.services": "Serviços",
-    "nav.contact": "Contato",
-    "hero.kicker": "Studio",
-    "hero.t1": "Identidade de marca",
-    "hero.t2": "Design gráfico",
-    "hero.t3": "Editorial",
-    "hero.t4": "Embalagem",
-    "hero.t5": "Impresso",
-    "hero.t6": "Digital",
-    "hero.t7": "Mundo",
-    "hero.status": "Agenda aberta a partir de fevereiro de 2027",
-    "hero.scroll": "Projetos ↓",
-    "work.title": "Projetos selecionados",
-    "work.note": "Imagens provisórias",
-    "work.all": "Ver todos os projetos",
-    "f.studio": "Studio Nives © 2026",
-    "f.indep": "Design gráfico independente.",
-    "f.where": "Brasil — Mundo.",
-    "f.top": "Topo ↑",
-    "f.country": "Brasil",
-    "ct.title": "No que você está trabalhando?",
-    "ct.intro": "Me conte um pouco sobre o seu projeto.",
-    "ct.status": "Agenda aberta a partir de fevereiro de 2027.",
-    "ct.send": "Enviar uma mensagem ↗",
-    "sv.title": "O que eu faço",
-    "sv.label": "Serviços",
-    "sv1.name": "Identidade de Marca",
-    "sv1.pkg": "O Pacote Signature",
-    "sv1.lead": "Uma identidade visual construída do zero, reunindo pesquisa, direção criativa e um sistema gráfico coeso.",
-    "sv1.time": "Prazo — 3 a 5 semanas.",
-    "sv1.note": "Outros serviços de design gráfico podem ser incluídos no pacote.",
-    "sv1.inc": "Inclui",
-    "sv1.i1": "Imersão &amp; pesquisa de marca",
-    "sv1.i2": "Direção criativa &amp; moodboard",
-    "sv1.i3": "Sistema de logo",
-    "sv1.i4": "Paleta de cores",
-    "sv1.i5": "Sistema tipográfico",
-    "sv1.i6": "Elementos gráficos &amp; padronagens",
-    "sv1.i7": "Direção de fotografia",
-    "sv1.i8": "Apresentação &amp; mockups da marca",
-    "sv1.i9": "Manual da marca",
-    "sv1.i10": "Arquivos finais da marca",
-    "sv2.name": "Design Gráfico",
-    "sv2.lead": "Design para impresso e digital, de peças avulsas a coleções completas de materiais da marca.",
-    "sv2.note": "Disponível separadamente ou como adicional ao Pacote Signature.",
-    "sv2.inc": "Disciplinas",
-    "sv2.i1": "Papelaria &amp; materiais da marca",
-    "sv2.i2": "Design editorial",
-    "sv2.i3": "Design para impressos",
-    "sv2.i4": "Design de embalagem",
-    "sv2.i5": "Design digital",
-    "faq.title": "Antes de começar.",
-    "c.package": "Pacote",
-    "c.overview": "Visão geral",
-    "c.format": "Formato",
-    "c.about": "Sobre",
-    "c.questions": "Perguntas",
-    "faq.intro": "Processo, prazos, arquivos e pagamento.",
-    "q1": "Como funciona o processo criativo?",
-    "a1": "Tudo começa com uma conversa e um questionário curto. Depois vêm pesquisa e direção criativa, conceitos, ajustes e, por fim, manual e arquivos. Você acompanha o raciocínio em cada etapa, não só o resultado.",
-    "q2": "Quanto tempo leva um projeto de identidade de marca?",
-    "a2": "Em geral, de 3 a 5 semanas, dependendo do escopo e do tempo de retorno nas aprovações. O cronograma completo vem junto com a proposta.",
-    "q3": "Posso personalizar o Pacote Signature?",
-    "a3": "Sim. O pacote é um ponto de partida: itens podem entrar ou sair, e peças de design gráfico podem fazer parte do mesmo projeto.",
-    "q4": "Posso contratar apenas um serviço de design gráfico?",
-    "a4": "Claro. Qualquer serviço de design gráfico pode ser contratado sozinho, a partir da identidade que você já tem.",
-    "q5": "Quantas rodadas de ajustes estão incluídas?",
-    "a5": "Duas rodadas em cada etapa. Se precisar de mais, elas são orçadas antes de qualquer trabalho extra.",
-    "q6": "Quais arquivos vou receber no final?",
-    "a6": "Arquivos finais para impresso e digital (AI, PDF, SVG e PNG), organizados por uso, e o manual da marca. Os direitos de uso são transferidos após o pagamento final.",
-    "q7": "Como funciona o pagamento?",
-    "a7": "50% para começar e o restante antes da entrega dos arquivos finais. Projetos internacionais são cobrados em dólar; projetos no Brasil, em reais.",
-    "q8": "Você atende clientes internacionais?",
-    "a8": "Sim. A maior parte do trabalho acontece de forma remota, em português ou inglês, em qualquer fuso horário.",
-    "q9": "Como iniciar um projeto?",
-    "a9": "Mande uma mensagem por e-mail. Respondo em até dois dias úteis com algumas perguntas e os próximos passos."
+  const root = document.documentElement;
+  root.classList.add("js");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = matchMedia("(hover: hover)").matches;
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  const EN = new Map($$("[data-i18n]").map(el => [el, el.innerHTML]));
+  const L = () => (root.lang.startsWith("pt") ? "pt" : "en");
+  const tx = o => (o == null ? null : typeof o === "string" ? o : o[L()] || o.en);
+  window.NIVES = { $, $$, L, tx, store, reduced };
 
-  function setLang(lang) {
-    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-    $$("[data-i18n]").forEach(el => {
-      el.innerHTML = lang === "pt" && PT[el.dataset.i18n] ? PT[el.dataset.i18n] : EN.get(el);
+  /* ---------- Abrindo o site direto do disco (file://): pastas viram .../index.html ---------- */
+  if (location.protocol === "file:") {
+    $$("a[href]").forEach(a => {
+      const h = a.getAttribute("href");
+      if (/^(https?:|mailto:|#)/.test(h)) return;
+      const [path, rest = ""] = h.split(/(?=[?#])/);
+      if (path.endsWith("/") || path === "..") a.setAttribute("href", (path === ".." ? "../" : path) + "index.html" + rest);
     });
+  }
+
+  /* =========================================================
+     IDIOMA — o inglês está no HTML, o português em translations.js
+     ========================================================= */
+  const EN = {};
+  $$("[data-i18n]").forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
+  const EN_ATTR = {};
+  $$("[data-i18n-attr]").forEach(el => el.dataset.i18nAttr.split(";").forEach(p => {
+    const [attr, key] = p.split(":"); EN_ATTR[key] = el.getAttribute(attr);
+  }));
+  const PT = typeof I18N_PT === "object" ? I18N_PT : {};
+
+  function applyLang(lang) {
+    const dict = lang === "pt" ? PT : EN;
+    $$("[data-i18n]").forEach(el => {
+      const v = dict[el.dataset.i18n] ?? EN[el.dataset.i18n];
+      if (v != null && el.innerHTML !== v) el.innerHTML = v;
+    });
+    $$("[data-i18n-attr]").forEach(el => el.dataset.i18nAttr.split(";").forEach(p => {
+      const [attr, key] = p.split(":"); el.setAttribute(attr, (lang === "pt" ? PT[key] : EN_ATTR[key]) || EN_ATTR[key]);
+    }));
+    root.lang = lang === "pt" ? "pt-BR" : "en";
     $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    try { localStorage.setItem("nives-lang", lang); } catch (e) {}
-    fitName();
-    if (typeof clock === "function") clock();
+    store.set("nives-lang", lang);
     document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
     rollAll();
+    fitWord();
   }
-  $$("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  function setLang(lang, animate) {
+    if (!animate || reduced) return applyLang(lang);
+    root.classList.add("is-switching");                  // feedback discreto: o texto apaga e volta
+    setTimeout(() => { applyLang(lang); requestAnimationFrame(() => root.classList.remove("is-switching")); }, 160);
+  }
+  $$("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
 
-  /* ---------- Assinatura com a largura exata da grade ----------
-     Mantém o tamanho da letra e ajusta só o espaçamento entre letras,
-     para "S /NIVES" começar e terminar alinhado com a grade de baixo. */
-  function fitName() {
-    const name = $("[data-fit-name]"), grid = $("[data-fit-grid]");
-    if (!name || !grid) return;
-    name.style.letterSpacing = "0px";
-    name.style.marginRight = "0px";
-    const target = grid.getBoundingClientRect().width;
-    const chars = name.textContent.length;
-    const natural = name.getBoundingClientRect().width;
-    // espaço extra dividido entre os intervalos (a última letra não leva espaço)
-    const ls = Math.max(0, (target - natural) / (chars - 1));
-    name.style.letterSpacing = ls + "px";
-    name.style.marginRight = -ls + "px";
+  /* =========================================================
+     LINKS — letras que rolam no hover (só links de texto puro)
+     ========================================================= */
+  function rollify(a) {
+    if (a.querySelector(".roll") || a.children.length) return;
+    const text = a.textContent.replace(/\s+/g, " ").trim();
+    if (!text) return;
+    const esc = c => (c === " " ? "&nbsp;" : c.replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m])));
+    const letters = [...text].map((c, i) => `<span style="--d:${i}">${esc(c)}</span>`).join("");
+    if (getComputedStyle(a).textDecorationLine.includes("underline")) a.classList.add("roll-u");
+    a.setAttribute("aria-label", text);
+    a.innerHTML = `<span class="roll" aria-hidden="true"><span class="roll__a">${letters}</span><span class="roll__b">${letters}</span></span>`;
+  }
+  function rollAll() { if (!reduced) $$("a:not([data-no-roll])").forEach(rollify); }
+
+  /* =========================================================
+     HEADER — fundo ao rolar · seção atual no menu
+     ========================================================= */
+  const header = $("[data-header]");
+  const onScrollHeader = () => header && header.classList.toggle("is-scrolled", scrollY > 8);
+  const navLinks = $$("[data-nav]");
+  function activeNav() {
+    if (!navLinks.length) return;
+    let id = null;
+    $$("main [data-section]").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .45) id = s.dataset.section; });
+    if (atFooter()) id = "contact";
+    navLinks.forEach(a => a.dataset.nav === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   }
 
-  /* ---------- Faixa de projetos: movimento contínuo ----------
-     Repete os projetos até cobrir duas larguras de tela e anima
-     exatamente uma "volta", para o loop não ter emenda. */
-  function buildStrip() {
-    const track = $("[data-strip-track]");
-    if (!track) return;
-    const originals = $$(".tile", track).filter(t => !t.dataset.clone);
-    $$("[data-clone]", track).forEach(t => t.remove());
-    const setW = originals.reduce((w, t) => w + t.getBoundingClientRect().width, 0);
-    if (!setW) return;
-    const reps = Math.ceil((innerWidth * 2) / setW);
-    for (let i = 1; i < reps * 2; i++) {
-      originals.forEach(t => {
-        const c = t.cloneNode(true);
-        c.dataset.clone = "1";
-        c.setAttribute("aria-hidden", "true");
-        c.querySelectorAll("a").forEach(a => a.tabIndex = -1);
-        track.appendChild(c);
+  /* menu do celular */
+  const menu = $("[data-menu]"), openBtn = $("[data-menu-open]");
+  function openMenu() {
+    if (!menu) return;
+    menu.hidden = false; document.body.style.overflow = "hidden";
+    openBtn.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add("is-open")));
+    $("[data-menu-close]", menu).focus();
+  }
+  function closeMenu(focusBack = true) {
+    if (!menu || menu.hidden) return;
+    menu.classList.remove("is-open"); document.body.style.overflow = "";
+    openBtn.setAttribute("aria-expanded", "false");
+    setTimeout(() => { menu.hidden = true; }, reduced ? 0 : 300);
+    if (focusBack) openBtn.focus();
+  }
+  openBtn && openBtn.addEventListener("click", openMenu);
+  menu && $("[data-menu-close]", menu).addEventListener("click", () => closeMenu());
+  menu && $$("[data-menu-link]", menu).forEach(a => a.addEventListener("click", () => closeMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+
+  /* =========================================================
+     PROJETOS — Grid e Index (a partir de PROJECTS em data.js)
+     ========================================================= */
+  const gridEl = $("[data-grid]"), indexEl = $("[data-index]");
+  const PJ = typeof PROJECTS === "object" ? PROJECTS : [];
+  const pad = n => String(n).padStart(2, "0");
+  const metaLine = p => [tx(p.discipline), p.year].filter(Boolean).join(" · ");
+  const imgTag = (p, w, cls = "", lazy = true) =>
+    `<img class="${cls}" src="${imgSrc(p.thumb, w)}" alt="" ${lazy ? 'loading="lazy"' : ""} decoding="async" onerror="this.onerror=null;this.src='${p.fallback}'">`;
+
+  function renderWork() {
+    if (!gridEl) return;
+    gridEl.innerHTML = PJ.map((p, i) => `
+      <a class="wk" href="project.html?p=${p.slug}" aria-label="${pad(i + 1)} ${p.name}">
+        <figure class="wk__img media" data-reveal="media">${imgTag(p, 1400)}</figure>
+        <span class="wk__cap"><span class="wk__n">${pad(i + 1)}</span><span>${p.name}</span><span class="wk__meta">${metaLine(p)}</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>`).join("");
+    const head = { en: ["No.", "Project", "Category", "Year"], pt: ["Nº", "Projeto", "Categoria", "Ano"] }[L()];
+    $("[data-index-list]").innerHTML =
+      `<div class="ix-head" aria-hidden="true"><span>${head[0]}</span><span>${head[1]}</span><span class="ix__cat">${head[2]}</span><span>${head[3]}</span><span></span></div>` +
+      PJ.map((p, i) => `
+      <a class="ix" role="listitem" href="project.html?p=${p.slug}" data-i="${i}">
+        <span class="ix__n">${pad(i + 1)}</span>${imgTag(p, 200, "ix__thumb")}
+        <span class="ix__name">${p.name}</span>
+        <span class="ix__cat">${tx(p.discipline) || "—"}</span>
+        <span class="ix__year">${p.year || "—"}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>`).join("");
+    const prev = $("[data-preview]");
+    if (!prev.children.length) prev.innerHTML = PJ.map((p, i) => imgTag(p, 1000, i === 0 ? "is-on" : "", false)).join("");
+    const show = i => {
+      $$("img", prev).forEach((im, k) => im.classList.toggle("is-on", k === i));
+      $$(".ix", indexEl).forEach((r, k) => r.classList.toggle("is-active", k === i));
+    };
+    $$(".ix", indexEl).forEach(r => {
+      const i = +r.dataset.i;
+      if (canHover) r.addEventListener("mouseenter", () => show(i));
+      r.addEventListener("focus", () => show(i));
+    });
+    show(0);
+    if (gridEl.dataset.rendered) $$("[data-reveal]", gridEl).forEach(e => e.classList.add("is-in")); // troca de idioma: sem revelar de novo
+    gridEl.dataset.rendered = "1";
+    document.dispatchEvent(new CustomEvent("contentchange"));
+  }
+
+  /* alternância Grid / Index: animada, sem recarregar, lembrada entre visitas */
+  function setView(view, animate) {
+    if (!gridEl) return;
+    const btn = $(`[data-view="${view}"]`);
+    const before = btn.getBoundingClientRect().top;
+    const apply = () => {
+      gridEl.hidden = view !== "grid";
+      indexEl.hidden = view !== "index";
+      $$("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+      const after = btn.getBoundingClientRect().top;       // mantém o botão no mesmo lugar da tela
+      if (animate && Math.abs(after - before) > 1) scrollBy(0, after - before);
+      store.set("nives-view", view);
+      document.dispatchEvent(new CustomEvent("contentchange"));
+    };
+    const box = $("[data-views]");
+    if (!animate || reduced) return apply();
+    box.classList.add("is-swapping");
+    setTimeout(() => { apply(); requestAnimationFrame(() => box.classList.remove("is-swapping")); }, 220);
+  }
+  $$("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view, true)));
+
+  /* =========================================================
+     DISCIPLINAS (accordions de Graphic Design, a partir de data.js)
+     ========================================================= */
+  function renderDisciplines() {
+    const box = $("[data-disciplines]");
+    if (!box || typeof DISCIPLINES !== "object") return;
+    const openIds = $$("details[open]", box).map(d => d.dataset.id);
+    box.innerHTML = DISCIPLINES.map((d, i) => `
+      <details class="acc__item" data-id="${d.id}" ${openIds.includes(d.id) ? "open" : ""}>
+        <summary class="acc__q"><span class="acc__n">${pad(i + 1)}</span><span>${tx(d.name)}</span><span class="acc__sign" aria-hidden="true"></span></summary>
+        <div class="acc__a"><ul>${d.items.filter(it => it[0] !== "other").map(it => `<li>${L() === "pt" ? it[2] : it[1]}</li>`).join("")}</ul></div>
+      </details>`).join("");
+    bindAccordions(box);
+  }
+
+  /* =========================================================
+     ACCORDION — altura animada, sem saltos
+     ========================================================= */
+  function bindAccordions(scope = document) {
+    $$(".acc__item", scope).forEach(d => {
+      if (d.dataset.bound) return;
+      d.dataset.bound = "1";
+      const sum = $("summary", d), body = $(".acc__a", d);
+      sum.addEventListener("click", e => {
+        e.preventDefault();
+        if (d.dataset.anim) return;
+        const single = d.closest("[data-acc-single]");
+        if (!d.open && single) $$(".acc__item[open]", single).forEach(o => o !== d && toggle(o, false));
+        toggle(d, !d.open);
       });
-    }
-    const loop = setW * reps;                       // largura de uma volta
-    track.style.setProperty("--shift", loop + "px");
-    track.style.setProperty("--dur", (loop / 40) + "s"); // ~40px por segundo
+      function toggle(el, open) {
+        const b = $(".acc__a", el);
+        if (reduced) { el.open = open; return; }
+        el.dataset.anim = "1";
+        const start = open ? 0 : b.offsetHeight;
+        if (open) el.open = true;
+        const end = open ? b.scrollHeight : 0;
+        const anim = b.animate([{ height: start + "px" }, { height: end + "px" }],
+          { duration: parseFloat(getComputedStyle(root).getPropertyValue("--t-acc")) || 420, easing: "cubic-bezier(.22,.61,.36,1)" });
+        anim.onfinish = () => { if (!open) el.open = false; delete el.dataset.anim; };
+      }
+      d._toggle = toggle;
+      if (body) body.style.overflow = "hidden";
+    });
   }
 
-  /* ---------- Assinatura do rodapé na largura toda ---------- */
+  /* índice dos serviços: marca o serviço que está na tela */
+  const svcLinks = $$("[data-svc-link]");
+  if (svcLinks.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) svcLinks.forEach(a => a.classList.toggle("is-active", a.dataset.svcLink === e.target.id));
+    }), { rootMargin: "-40% 0px -55% 0px" });
+    $$("[data-svc]").forEach(s => io.observe(s));
+  }
+
+  /* =========================================================
+     COPIAR E-MAIL
+     ========================================================= */
+  $$("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
+    const label = $("[data-copy-label]", btn), live = $("[data-copy-live]");
+    let ok = false;
+    try { await navigator.clipboard.writeText(btn.dataset.copy); ok = true; }
+    catch (e) {
+      const t = document.createElement("textarea"); t.value = btn.dataset.copy; document.body.append(t); t.select();
+      try { ok = document.execCommand("copy"); } catch (_) {} t.remove();
+    }
+    const msg = ok ? UI[L()].copied : UI[L()].copyFail;
+    label.textContent = msg; if (live) live.textContent = msg;
+    btn.classList.toggle("is-done", ok);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { label.textContent = UI[L()].copy; btn.classList.remove("is-done"); }, 1800);
+  }));
+
+  /* =========================================================
+     RELÓGIO + STATUS DO ESTÚDIO (GMT−4 · seg–sex, 9h–12h e 14h–20h)
+     ========================================================= */
+  const TZ = "America/Cuiaba";
+  function clock() {
+    const pill = $("[data-pill]");
+    if (!pill) return;
+    const pt = L() === "pt", now = new Date();
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "numeric", hourCycle: "h23" })
+      .formatToParts(now).map(p => [p.type, p.value]));
+    const day = parts.weekday, h = +parts.hour;
+    const weekend = day === "Sat" || day === "Sun";
+    const key = weekend || h < 9 || h >= 20 ? "closed" : h >= 12 && h < 14 ? "lunch" : "open";
+    pill.classList.toggle("is-open", key === "open");
+    $("[data-clock-short]", pill).textContent = now.toLocaleTimeString(pt ? "pt-BR" : "en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
+    $("[data-pill-state]", pill).textContent = UI[pt ? "pt" : "en"][key];
+  }
+  clock(); setInterval(clock, 15000);
+
+  /* =========================================================
+     FOOTER — revelado por baixo do conteúdo (quando cabe na tela)
+     ========================================================= */
+  const footer = $("[data-footer]");
+  function layoutFooter() {
+    if (!footer) return;
+    root.classList.remove("has-footer-reveal");
+    const h = footer.offsetHeight;
+    const fits = h < innerHeight - 40 && innerWidth > 640;
+    root.style.setProperty("--footer-h", h + "px");
+    root.classList.toggle("has-footer-reveal", fits);
+  }
+  function atFooter() {
+    const f = $(".footer");
+    if (!f) return false;
+    if (root.classList.contains("has-footer-reveal"))
+      return document.documentElement.scrollHeight - (scrollY + innerHeight) < f.offsetHeight * .6;
+    return f.getBoundingClientRect().top < innerHeight * .6;
+  }
+  function pillVisibility() {
+    const pill = $("[data-pill]");
+    if (pill) pill.classList.toggle("is-shown", !atFooter());
+  }
+
+  /* assinatura do footer na largura exata da página */
   function fitWord() {
     const w = $("[data-fit-word]");
     if (!w) return;
@@ -158,98 +307,31 @@
     w.style.display = "inline-block";
     const nat = w.getBoundingClientRect().width;
     w.style.display = "block";
-    w.style.fontSize = (100 * avail / nat) + "px";
+    w.style.fontSize = Math.floor(100 * avail / nat * 0.995) + "px";
   }
 
-  /* ---------- FAQ: uma pergunta aberta por vez ---------- */
-  $$(".faq__item").forEach(d => d.addEventListener("toggle", () => {
-    if (d.open) $$(".faq__item").forEach(o => { if (o !== d) o.open = false; });
-  }));
-
-  /* ---------- Pílula de status: visível o tempo todo, some quando o footer aparece ---------- */
-  function tick() {
-    const pill = $("[data-pill]"), footer = $(".footer");
-    if (!pill || !footer) return;
-    pill.classList.toggle("is-shown", footer.getBoundingClientRect().top > innerHeight - 40);
-  }
+  /* =========================================================
+     INÍCIO
+     ========================================================= */
   let ticking = false;
   addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { tick(); ticking = false; });
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { onScrollHeader(); pillVisibility(); activeNav(); ticking = false; });
   }, { passive: true });
-
-  /* ---------- Relógio + status do estúdio ----------
-     Fuso do estúdio: GMT−4. Expediente: seg–sex, 9h–12h e 14h–20h. */
-  const TZ = "America/Cuiaba";
-  const STATUS = {
-    en: { open: "Studio open — working now", lunch: "Lunch break — back at 2 pm",
-          early: "Studio closed — opens at 9 am", tomorrow: "Studio closed — back tomorrow, 9 am",
-          monday: "Studio closed — back on Monday, 9 am" },
-    pt: { open: "Estúdio aberto — trabalhando agora", lunch: "Pausa para o almoço — volto às 14h",
-          early: "Estúdio fechado — abre às 9h", tomorrow: "Estúdio fechado — volto amanhã às 9h",
-          monday: "Estúdio fechado — volto segunda às 9h" }
-  };
-  const SHORT = {
-    en: { open: "Studio open", lunch: "Lunch break", early: "Closed", tomorrow: "Closed", monday: "Closed" },
-    pt: { open: "Estúdio aberto", lunch: "Almoço", early: "Fechado", tomorrow: "Fechado", monday: "Fechado" }
-  };
-  function clock() {
-    const t = $("[data-clock]"), st = $("[data-status]");
-    const pt = document.documentElement.lang.startsWith("pt");
-    const now = new Date();
-    if (t) t.textContent = now.toLocaleTimeString(pt ? "pt-BR" : "en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit", second: "2-digit" });
-    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "numeric", hourCycle: "h23" })
-      .formatToParts(now).map(p => [p.type, p.value]));
-    const day = parts.weekday, h = +parts.hour;
-    const weekend = day === "Sat" || day === "Sun";
-    let key;
-    if (weekend) key = "monday";
-    else if (h < 9) key = "early";
-    else if (h < 12 || (h >= 14 && h < 20)) key = "open";
-    else if (h < 14) key = "lunch";
-    else key = day === "Fri" ? "monday" : "tomorrow";
-    if (st) {
-      st.classList.toggle("is-open", key === "open");
-      $("[data-status-text]", st).textContent = STATUS[pt ? "pt" : "en"][key];
-    }
-    const pill = $("[data-pill]");
-    if (pill) {
-      pill.classList.toggle("is-open", key === "open");
-      $("[data-clock-short]", pill).textContent = now.toLocaleTimeString(pt ? "pt-BR" : "en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
-      $("[data-pill-state]", pill).textContent = SHORT[pt ? "pt" : "en"][key];
-    }
-  }
-  clock(); setInterval(clock, 1000);
-
-  /* ---------- Links: letras que rolam no hover ----------
-     Cada letra sobe e uma cópia entra por baixo, com um pequeno atraso entre elas.
-     Só em links de texto (links com imagem ficam como estão). */
-  function rollify(a) {
-    if (a.querySelector(".roll") || a.querySelector("img, figure, svg")) return;
-    const text = a.textContent.replace(/\s+/g, " ").trim();
-    if (!text) return;
-    const esc = c => c === " " ? "&nbsp;" : c.replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
-    const letters = [...text].map((c, i) => `<span style="--d:${i}">${esc(c)}</span>`).join("");
-    if (getComputedStyle(a).textDecorationLine.includes("underline")) a.classList.add("roll-u");
-    a.setAttribute("aria-label", text);
-    a.innerHTML = `<span class="roll" aria-hidden="true"><span class="roll__a">${letters}</span><span class="roll__b">${letters}</span></span>`;
-  }
-  function rollAll() { $$("a").forEach(rollify); }
-  document.addEventListener("langchange", () => requestAnimationFrame(rollAll));
-
-  let saved = "en";
-  try { saved = localStorage.getItem("nives-lang") || "en"; } catch (e) {}
-
-  const start = () => {
-    setLang(saved === "pt" ? "pt" : "en");
-    buildStrip(); fitWord(); tick();
-    requestAnimationFrame(() => document.documentElement.classList.add("is-ready"));
-  };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
   let rz;
-  addEventListener("resize", () => {
-    fitName(); fitWord(); tick();
-    clearTimeout(rz); rz = setTimeout(buildStrip, 200);
-  });
+  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fitWord(); layoutFooter(); pillVisibility(); }, 120); });
+
+  document.addEventListener("langchange", () => { renderWork(); renderDisciplines(); clock(); layoutFooter(); });
+
+  function start() {
+    renderWork();
+    renderDisciplines();
+    bindAccordions();
+    setView(store.get("nives-view") === "index" ? "index" : "grid", false);
+    const saved = store.get("nives-lang");
+    applyLang(saved === "pt" ? "pt" : "en");
+    fitWord(); layoutFooter(); onScrollHeader(); pillVisibility(); activeNav();
+    root.classList.add("is-ready");
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
 })();
