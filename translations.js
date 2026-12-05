@@ -53,7 +53,7 @@ const I18N_PT = {
   "ct.title": "No que você está trabalhando?", "ct.intro": "Me conte um pouco sobre o seu projeto.",
   "ct.status": "Agenda aberta a partir de fevereiro de 2027.",
   "ct.email": "E-mail", "ct.copy": "Copiar", "ct.follow": "Em outros lugares",
-  "f.studio": "Studio Nives © 2026", "f.indep": "Design gráfico independente.", "f.where": "Brasil — Mundo.",
+  "f.studio": "Nives Studio © 2026", "f.indep": "Design gráfico independente.", "f.where": "Brasil — Mundo.",
   "f.top": "Topo ↑", "f.country": "Brasil", "f.privacy": "Privacidade",
   /* página de projeto */
   "p.type": "Tipo de projeto", "p.role": "Função", "p.year": "Ano", "p.prev": "Anterior", "p.next": "Próximo",

@@ -359,7 +359,7 @@
      ========================================================= */
   function buildMessage() {
     const data = collect("en");
-    const lines = ["NEW PROJECT ENQUIRY — Studio Nives website", `Visitor language: ${lang() === "pt" ? "Portuguese" : "English"}`, ""];
+    const lines = ["NEW PROJECT ENQUIRY — Nives Studio website", `Visitor language: ${lang() === "pt" ? "Portuguese" : "English"}`, ""];
     data.forEach(s => {
       lines.push(`— ${pad(s.n)} ${s.title.toUpperCase()}`);
       s.groups.forEach(g => {

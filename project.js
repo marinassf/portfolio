@@ -69,7 +69,7 @@
   }
 
   function render() {
-    document.title = `${P.name} — Studio Nives`;
+    document.title = `${P.name} — Nives Studio`;
     const map = { name: P.name, discipline: t(P.discipline) || "—", role: t(P.role) || "—", year: P.year || "—",
                   desc: t(P.desc), count: `${pad(idx + 1)} / ${pad(PROJECTS.length)}` };
     document.querySelectorAll("[data-p]").forEach(el => { el.textContent = map[el.dataset.p]; });

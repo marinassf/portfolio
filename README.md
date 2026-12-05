@@ -1,4 +1,4 @@
-# Studio Nives — site
+# Nives Studio — site
 
 HTML, CSS e JavaScript puros, sem build. Publicado pelo Vercel a partir deste repositório.
 

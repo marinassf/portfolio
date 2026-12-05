@@ -31,7 +31,7 @@ const ENQ_CONFIG = {
   endpoint: "https://api.web3forms.com/submit",
   privacyUrl: "../privacy/",
   studioEmail: "hello@nives.studio",
-  fromName: "Studio Nives — website",
+  fromName: "Nives Studio — website",
   storageKey: "nives-enquiry"
 };
 
@@ -83,7 +83,7 @@ const ENQ_TEXT = {
     errStep: "Some answers are missing — they’re marked below.",
     maxPick: n => `Choose up to ${n}.`,
     selected: "Selected", nothingSelected: "Nothing selected yet.",
-    currency: "Currency", consent: "I agree to Studio Nives using these answers to reply to this enquiry, as described in the",
+    currency: "Currency", consent: "I agree to Nives Studio using these answers to reply to this enquiry, as described in the",
     privacy: "privacy policy", notContract: "Sending this enquiry is not a contract and does not reserve a place in the schedule.",
     notConfigured: "The enquiry form isn’t connected yet. Your answers are saved on this page — please write to",
     errApi: "The enquiry couldn’t be sent. Your answers are saved — please try again.",
@@ -107,7 +107,7 @@ const ENQ_TEXT = {
     errStep: "Faltam algumas respostas — elas estão marcadas abaixo.",
     maxPick: n => `Escolha até ${n}.`,
     selected: "Selecionados", nothingSelected: "Nada selecionado ainda.",
-    currency: "Moeda", consent: "Concordo que o Studio Nives use estas respostas para responder a esta solicitação, como descrito na",
+    currency: "Moeda", consent: "Concordo que o Nives Studio use estas respostas para responder a esta solicitação, como descrito na",
     privacy: "política de privacidade", notContract: "O envio não constitui contratação nem reserva de agenda.",
     notConfigured: "O formulário ainda não está conectado. Suas respostas continuam salvas nesta página — escreva para",
     errApi: "Não foi possível enviar. Suas respostas estão salvas — tente novamente.",
@@ -360,7 +360,7 @@ const ENQ_STEPS = [
         { id: "instagram", type: "text", label: L("Instagram", "Instagram") },
         { id: "channel", type: "radio", label: L("Preferred way to talk", "Canal de contato preferido"), options: [
           o("email", "Email", "E-mail"), o("whatsapp", "WhatsApp", "WhatsApp"), o("call", "Video call", "Videochamada") ] },
-        { id: "heard", type: "text", label: L("How did you hear about Studio Nives?", "Como conheceu o Studio Nives?") }
+        { id: "heard", type: "text", label: L("How did you hear about Nives Studio?", "Como conheceu o Nives Studio?") }
       ] },
       { id: "summary", fields: [{ id: "summary", type: "review" }] },
       { id: "consent", fields: [{ id: "consent", type: "consent", required: true }] }
