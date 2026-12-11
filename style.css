@@ -341,4 +341,4 @@ html:not(.pin-live) .work__bar, html:not(.pin-live) [data-count] { display: none
    PAPEL ESCANEADO — ativado pelo script quando existir
    assets/paper.jpg (até lá fica o grão leve)
    ========================================================= */
-html.has-paper .grain { background-image: url("assets/paper.jpg"); background-size: min(1600px, 140vw) auto; background-repeat: repeat; opacity: .55; }
+html.has-paper .grain { background-image: url("assets/paper.jpg"); background-size: 1400px auto; background-repeat: repeat; opacity: .9; }
