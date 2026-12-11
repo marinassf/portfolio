@@ -78,7 +78,7 @@
     a.setAttribute("aria-label", text);
     a.innerHTML = `<span class="roll" aria-hidden="true"><span class="roll__a">${letters}</span><span class="roll__b">${letters}</span></span>`;
   }
-  function rollAll() { if (!reduced) $$("a:not([data-no-roll])").forEach(rollify); }
+  function rollAll() { /* desativado: os links seguem o comportamento da home */ }
 
   /* =========================================================
      HEADER — fundo ao rolar · seção atual no menu

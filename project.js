@@ -1,5 +1,5 @@
 /* =========================================================
-   STUDIO NIVES — project.js
+   NIVES STUDIO — project.js
    Monta a página de projeto (project.html?p=slug) a partir de data.js.
    Tipos de bloco aceitos: text · image · pair · panel · slider · video · credits
    (veja o topo de data.js para o formato de cada um)
@@ -17,6 +17,7 @@
   const cap = c => (c ? `<figcaption class="cap">${esc(t(c))}</figcaption>` : "");
   const img = (src, w = 1800, alt = P.name) =>
     `<div class="media" data-reveal="media"><img src="${imgSrc(src, w)}" alt="${esc(alt)}" loading="lazy" decoding="async"></div>`;
+  const print = html => `<div class="print">${html}</div>`;   // imagem como cópia impressa, igual à home
   let textN = 0;
 
   const R = {
@@ -27,9 +28,9 @@
         <span class="pb__n" aria-hidden="true">${pad(++textN)}</span>
         ${b.credit ? `<p class="pb__credit">${esc(t(b.credit))}</p>` : ""}
       </section>`,
-    image: b => `<figure class="pb pb--image ${b.size === "full" ? "is-full" : ""}" ${b.ratio ? `style="--r:${b.ratio}"` : ""}>${img(b.src, 2400)}${cap(b.caption)}</figure>`,
-    pair: b => `<figure class="pb pb--pair" ${b.ratio ? `style="--r:${b.ratio}"` : ""}>${img(b.src[0], 1200)}${img(b.src[1], 1200)}${b.caption ? `<figcaption class="cap" style="grid-column:1/-1">${esc(t(b.caption))}</figcaption>` : ""}</figure>`,
-    panel: b => `<figure class="pb pb--panel" style="--bg:${b.bg || "var(--paper-2)"}">${img(b.src, 2000)}${cap(b.caption)}</figure>`,
+    image: b => `<figure class="pb pb--image ${b.size === "full" ? "is-full" : ""}" ${b.ratio ? `style="--r:${b.ratio}"` : ""}>${print(img(b.src, 2400))}${cap(b.caption)}</figure>`,
+    pair: b => `<figure class="pb pb--pair" ${b.ratio ? `style="--r:${b.ratio}"` : ""}>${print(img(b.src[0], 1200))}${print(img(b.src[1], 1200))}${b.caption ? `<figcaption class="cap" style="grid-column:1/-1">${esc(t(b.caption))}</figcaption>` : ""}</figure>`,
+    panel: b => `<figure class="pb pb--panel" style="--bg:${b.bg || "var(--paper-2)"}">${print(img(b.src, 2000))}${cap(b.caption)}</figure>`,
     video: b => `<figure class="pb pb--video" ${b.ratio ? `style="--r:${b.ratio}"` : ""}><div class="media" data-reveal="media"><video src="${esc(b.src)}" ${b.poster ? `poster="${esc(imgSrc(b.poster))}"` : ""} muted loop playsinline autoplay preload="metadata"></video></div>${cap(b.caption)}</figure>`,
     credits: b => `<section class="pb pb--credits"><p class="label" data-i18n="p.credits">Credits</p><dl>${b.items.map(i => `<div><dt>${esc(t(i.label))}</dt><dd>${esc(i.value)}</dd></div>`).join("")}</dl></section>`,
     slider: b => `
@@ -47,7 +48,7 @@
     const card = (p, dir) => `
       <a class="pnext pnext--${dir}" href="project.html?p=${p.slug}">
         <span class="pnext__row"><span>${esc(p.name)}</span><span>${esc(t(p.discipline) || "")}</span></span>
-        <span class="media" data-reveal="media"><img src="${imgSrc(p.cover, 1400)}" alt="" loading="lazy" decoding="async"></span>
+        <span class="print"><span class="media" data-reveal="media" style="display:block"><img src="${imgSrc(p.cover, 1400)}" alt="" loading="lazy" decoding="async"></span></span>
         <span class="pnext__arrow">${dir === "prev" ? `<span class="arrow" aria-hidden="true">←</span> ${UI[lang()].prev}` : `${UI[lang()].next} <span class="arrow" aria-hidden="true">→</span>`}</span>
       </a>`;
     return card(prev, "prev") + card(next, "next");
