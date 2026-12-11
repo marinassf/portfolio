@@ -100,7 +100,7 @@
   }
 
   /* Grid / Index — lembrado entre visitas */
-  let view = store.get("nives-view") === "index" ? "index" : "grid";
+  let view = "grid";   // sem os botões Grid/Index: sempre a faixa horizontal
   function setView(v) {
     view = v;
     strip.hidden = v !== "grid";
