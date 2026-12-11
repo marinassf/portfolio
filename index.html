@@ -53,17 +53,17 @@
   </header>
 
   <main id="main">
-    <!-- ================= HERO ================= -->
-    <section class="hero" id="top" aria-label="Nives Studio">
-      <h1 class="wordmark" data-wordmark>Nives Studio</h1>
+    <!-- 1 ============ HERO ============ -->
+    <h1 class="wordmark" data-wordmark>Nives Studio</h1>
+    <section class="screen hero" id="top" aria-label="Nives Studio" data-screen>
       <p class="hero__note hand" data-i18n="hero.note">welcome to the studio</p>
       <p class="hero__tape tape m">S /N — Brasil / <span data-i18n="hero.t7">Worldwide</span></p>
     </section>
 
-    <!-- ================= WORK: faixa horizontal guiada pela rolagem ================= -->
-    <section class="work" id="work" aria-labelledby="work-title" data-section="work" data-work>
+    <!-- 2 ============ WORK: faixa horizontal guiada pela rolagem ============ -->
+    <section class="screen work" id="work" aria-labelledby="work-title" data-section="work" data-work data-screen>
       <div class="work__pin" data-pin>
-        <div class="work__head">
+        <div class="screen__head">
           <div class="work__title">
             <h2 class="serif" id="work-title" data-i18n="work.title">Selected work</h2>
             <span class="m muted" data-i18n="work.note">Provisional images</span>
@@ -73,73 +73,66 @@
             <button type="button" data-view="index" aria-pressed="false" data-i18n="work.index">Index</button>
           </div>
         </div>
-        <div class="strip" data-strip>
-          <div class="strip__track" data-track></div>
-        </div>
+        <div class="strip" data-strip><div class="strip__track" data-track></div></div>
         <div class="windex" data-index hidden></div>
-        <div class="work__progress" aria-hidden="true"><span data-progress></span></div>
+        <div class="work__foot m" data-workfoot><span data-count>01 / 12</span><span class="work__bar" aria-hidden="true"><span data-progress></span></span><span class="muted" data-i18n="work.drag">Scroll to see more</span></div>
       </div>
       <noscript><ul class="m"><li><a href="project.html?p=margem">01 Margem</a></li><li><a href="project.html?p=stoop">02 STOOP</a></li><li><a href="project.html?p=ladeira">03 Ladeira</a></li><li><a href="project.html?p=media-tarde">04 Media Tarde</a></li></ul></noscript>
     </section>
 
-    <!-- ================= SERVICES + FAQ: um arquivo de pastas com abas ================= -->
-    <section class="sheet files" id="services" aria-labelledby="services-title" data-section="services" data-sheet>
-      <h2 class="sr-only" id="services-title" data-i18n="sv.title">What I do</h2>
-      <div class="files__box" data-files>
-        <div class="file" data-file="0" style="--c:var(--f0)">
-          <button type="button" class="file__tab" id="tab-identity" aria-controls="panel-identity" aria-expanded="true"><span class="hand" data-i18n="sv1.name">Brand Identity</span></button>
-          <div class="file__body" role="region" id="panel-identity" aria-labelledby="tab-identity">
-            <div class="file__peek m" aria-hidden="true"><span data-i18n="sv1.i3">Logo system</span><span data-i18n="sv1.i4">Colour palette</span><span data-i18n="sv1.i5">Typography system</span><span data-i18n="sv1.i9">Brand guidelines</span></div>
-            <div class="file__inner">
-              <div class="svc">
+    <!-- 3 ============ WHAT I DO · BRAND IDENTITY ============ -->
+    <section class="screen svc svc--identity" id="services" aria-labelledby="sv1-title" data-section="services" data-screen>
+      <p class="screen__label"><span class="hand" data-i18n="sv.title">What I do</span> <span class="m muted">01 / 02</span></p>
+      <div class="svc__grid">
         <div class="svc__main">
-          <h3 class="serif svc__name" data-i18n="sv1.name">Brand Identity</h3>
+          <h2 class="serif svc__name" id="sv1-title" data-i18n="sv1.name">Brand Identity</h2>
           <p class="m"><span data-i18n="sv1.pkg">The Signature Package</span> — <span data-i18n="sv1.time">3–5 weeks</span></p>
-          <p class="svc__lead serif" data-i18n="sv1.lead">A visual identity built from the ground up, bringing together research, creative direction and a cohesive graphic system.</p>
-          <p class="m svc__note" data-i18n="sv1.note">Additional graphic design services can be incorporated into the package.</p>
-          <a class="btn m" href="enquiry/?service=identity"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="svc__side">
-          <p class="m svc__label" data-i18n="sv1.inc">Included</p>
-          <ul class="m svc__list">
+          <p class="svc__lead serif" data-i18n="sv1.lead">A visual identity built from the ground up, bringing together research, creative direction and a cohesive graphic system.</p>
+          <div class="svc__inc">
+            <p class="m svc__label" data-i18n="sv1.inc">Included</p>
+            <ul class="m svc__list">
             <li data-i18n="sv1.i1">Brand discovery &amp; research</li><li data-i18n="sv1.i2">Creative direction &amp; moodboard</li>
             <li data-i18n="sv1.i3">Logo system</li><li data-i18n="sv1.i4">Colour palette</li><li data-i18n="sv1.i5">Typography system</li>
             <li data-i18n="sv1.i6">Graphic elements &amp; patterns</li><li data-i18n="sv1.i7">Photography direction</li>
             <li data-i18n="sv1.i8">Brand presentation &amp; mockups</li><li data-i18n="sv1.i9">Brand guidelines</li><li data-i18n="sv1.i10">Final brand assets</li>
           </ul>
+          </div>
+          <p class="m svc__note" data-i18n="sv1.note">Additional graphic design services can be incorporated into the package.</p>
+          <a class="btn m" href="enquiry/?service=identity"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
-            </div>
-          </div>
-        </div>
-        <div class="file" data-file="1" style="--c:var(--f1)">
-          <button type="button" class="file__tab" id="tab-graphic" aria-controls="panel-graphic" aria-expanded="false"><span class="hand" data-i18n="sv2.name">Graphic Design</span></button>
-          <div class="file__body" role="region" id="panel-graphic" aria-labelledby="tab-graphic">
-            <div class="file__peek m" aria-hidden="true"><span data-i18n="hero.t3">Editorial</span><span data-i18n="hero.t4">Packaging</span><span data-i18n="hero.t5">Print</span><span data-i18n="hero.t6">Digital</span></div>
-            <div class="file__inner">
-              <div class="svc svc--b">
+    </section>
+
+    <!-- 4 ============ WHAT I DO · GRAPHIC DESIGN ============ -->
+    <section class="screen svc svc--graphic" aria-labelledby="sv2-title" data-section="services" data-screen>
+      <p class="screen__label"><span class="hand" data-i18n="sv.title">What I do</span> <span class="m muted">02 / 02</span></p>
+      <div class="svc__grid">
         <div class="svc__main">
-          <h3 class="serif svc__name" data-i18n="sv2.name">Graphic Design</h3>
-          <p class="svc__lead serif" data-i18n="sv2.lead">Design across print and digital, from individual pieces to complete collections of branded materials.</p>
+          <h2 class="serif svc__name" id="sv2-title" data-i18n="sv2.name">Graphic Design</h2>
           <p class="m svc__note" data-i18n="sv2.note">Available independently or as additions to the Signature Package.</p>
         </div>
         <div class="svc__side">
-          <p class="m svc__label" data-i18n="sv2.inc">Disciplines</p>
-          <div class="acc acc--disc" data-disciplines></div>
+          <p class="svc__lead serif" data-i18n="sv2.lead">Design across print and digital, from individual pieces to complete collections of branded materials.</p>
+          <div class="svc__inc">
+            <p class="m svc__label" data-i18n="sv2.inc">Disciplines</p>
+            <div class="acc acc--disc" data-disciplines></div>
+          </div>
           <a class="btn m" href="enquiry/?service=graphic"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
-            </div>
-          </div>
+    </section>
+
+    <!-- 5 ============ BEFORE WE BEGIN ============ -->
+    <section class="screen faq" id="faq" aria-labelledby="faq-title" data-section="services" data-screen>
+      <p class="screen__label"><span class="hand">FAQ</span></p>
+      <div class="faq__grid">
+        <div class="faq__main">
+          <h2 class="serif faq__title" id="faq-title" data-i18n="faq.title">Before we begin.</h2>
+          <p class="m muted" data-i18n="faq.intro">Process, timing, files and payment.</p>
         </div>
-        <div class="file" data-file="2" style="--c:var(--f2)">
-          <button type="button" class="file__tab" id="tab-faq" aria-controls="panel-faq" aria-expanded="false"><span class="hand" data-i18n="faq.title">Before we begin.</span></button>
-          <div class="file__body" role="region" id="panel-faq" aria-labelledby="tab-faq">
-            <div class="file__peek m" aria-hidden="true"><span data-i18n="faq.intro">Process, timing, files and payment.</span></div>
-            <div class="file__inner">
-              <div class="faq">
-                <h3 class="serif faq__title" data-i18n="faq.title">Before we begin.</h3>
-                <div class="acc acc--faq" data-acc-single>
+        <div class="acc acc--faq" data-acc-single>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q1">How does the creative process work?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a1">It starts with a conversation and a short questionnaire. From there: research and creative direction, design concepts, refinements and, finally, guidelines and files. You see the thinking at every stage, not only the result.</p></div></details>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q2">How long does a brand identity take?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a2">Usually 3–5 weeks, depending on scope and on how quickly feedback comes back. You’ll get a clear schedule with the proposal.</p></div></details>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q3">Can I customise the Signature Package?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a3">Yes. The package is a starting point: items can be added or left out, and graphic design pieces can be folded into the same project.</p></div></details>
@@ -150,34 +143,29 @@
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q8">Do you work with international clients?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a8">Yes. Most of the work happens remotely, in English or Portuguese, across time zones.</p></div></details>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q9">How do we start?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a9">Start a project through the enquiry page. I’ll reply within two business days with a few questions and the next steps.</p></div></details>
         </div>
-              </div>
-            </div>
-          </div>
+      </div>
+    </section>
+
+    <!-- 6 ============ CONTACT: folha dobrada ============ -->
+    <footer class="screen footer" id="contact" data-section="contact" data-footer data-screen>
+      <div class="footer__sheet">
+        <h2 class="serif footer__title" data-i18n="ct.title">What are you working on?</h2>
+        <p class="hand footer__note" data-i18n="ct.intro">Tell me a little about your project.</p>
+        <div class="footer__fold" aria-hidden="true"></div>
+        <div class="footer__cta">
+          <a class="btn m" href="enquiry/"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="m muted" data-i18n="ct.status">Currently booking from February 2027.</p>
+        </div>
+        <div class="footer__info m">
+          <p class="copy-mail"><a href="mailto:hello@nives.studio">hello@nives.studio</a> <button type="button" class="copy-btn" data-copy="hello@nives.studio"><span data-copy-label data-i18n="ct.copy">Copy</span></button><span class="sr-only" aria-live="polite" data-copy-live></span></p>
+          <!-- LINKS: coloque aqui os endereços reais -->
+          <p><a href="#">Instagram</a><br><a href="#">Behance</a></p>
+          <p><span data-i18n="f.studio">Nives Studio © 2026</span><br><span data-i18n="f.indep">Independent graphic design.</span><br><span data-i18n="f.where">Brazil — Worldwide.</span></p>
+          <p><a href="privacy/" data-i18n="f.privacy">Privacy</a></p>
         </div>
       </div>
-      <span id="faq" class="files__anchor" aria-hidden="true"></span>
-    </section>
+    </footer>
   </main>
-
-  <!-- ================= FOOTER: folha dobrada, revelada por baixo ================= -->
-  <footer class="footer" id="contact" data-footer data-section="contact">
-    <div class="footer__sheet">
-      <h2 class="serif footer__title" data-i18n="ct.title">What are you working on?</h2>
-      <p class="hand footer__note" data-i18n="ct.intro">Tell me a little about your project.</p>
-      <div class="footer__fold" aria-hidden="true"></div>
-      <div class="footer__cta">
-        <a class="btn m" href="enquiry/"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="m muted" data-i18n="ct.status">Currently booking from February 2027.</p>
-      </div>
-      <div class="footer__info m">
-        <p class="copy-mail"><a href="mailto:hello@nives.studio">hello@nives.studio</a> <button type="button" class="copy-btn" data-copy="hello@nives.studio"><span data-copy-label data-i18n="ct.copy">Copy</span></button><span class="sr-only" aria-live="polite" data-copy-live></span></p>
-        <!-- LINKS: coloque aqui os endereços reais -->
-        <p><a href="#">Instagram</a><br><a href="#">Behance</a></p>
-        <p><span data-i18n="f.studio">Nives Studio © 2026</span><br><span data-i18n="f.indep">Independent graphic design.</span><br><span data-i18n="f.where">Brazil — Worldwide.</span></p>
-        <p><a href="privacy/" data-i18n="f.privacy">Privacy</a></p>
-      </div>
-    </div>
-  </footer>
 
   <script src="data.js?v=3" defer></script>
   <script src="translations.js?v=3" defer></script>

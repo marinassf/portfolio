@@ -103,7 +103,7 @@
   function setView(v) {
     view = v;
     strip.hidden = v !== "grid";
-    $(".work__progress").hidden = v !== "grid";
+    $("[data-workfoot]").hidden = v !== "grid";
     indexEl.hidden = v !== "index";
     $$("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
     store.set("nives-view", v);
@@ -150,49 +150,6 @@
   }
 
   /* =========================================================
-     ARQUIVO — pastas com abas (serviços e FAQ)
-     ========================================================= */
-  const fileEls = $$("[data-file]");
-  let order = fileEls.map((_, i) => i).reverse();          // do fundo para a frente: a pasta 0 começa na frente
-  const front = () => fileEls[order[order.length - 1]];
-  function arrangeFiles() {
-    order.forEach((idx, k) => {
-      const el = fileEls[idx], depth = order.length - 1 - k, isFront = depth === 0;
-      el.style.setProperty("--depth", depth);
-      el.classList.toggle("is-front", isFront);
-      $(".file__tab", el).setAttribute("aria-expanded", String(isFront));
-      const body = $(".file__body", el);
-      body.inert = !isFront;
-      body.setAttribute("aria-hidden", String(!isFront));
-    });
-    measureFiles();
-  }
-  function measureFiles() {
-    const box = $("[data-files]"), f = front();
-    if (!box || !f) return;
-    const body = $(".file__body", f), tab = $(".file__tab", f);
-    const step = (parseFloat(getComputedStyle(box).getPropertyValue("--step")) || 0) * (fileEls.length - 1);   // a pasta da frente é a mais baixa
-    box.style.setProperty("--body-h", body.offsetHeight + "px");
-    box.style.setProperty("--box-h", step + tab.offsetHeight + body.offsetHeight + "px");
-  }
-  function chooseFile(i, focus) {
-    const el = fileEls[i];
-    if (!el || el === front()) return;
-    order = order.filter(x => x !== i).concat(i);
-    if (!reduced) { el.classList.remove("is-lifting"); void el.offsetWidth; el.classList.add("is-lifting"); setTimeout(() => el.classList.remove("is-lifting"), 600); }
-    arrangeFiles();
-    layout();
-    if (focus) $(".file__tab", el).focus();
-  }
-  fileEls.forEach((el, i) => $(".file__tab", el).addEventListener("click", () => chooseFile(i)));
-  /* a altura da pasta da frente muda quando uma pergunta abre: o arquivo acompanha */
-  if ("ResizeObserver" in window) {
-    let raf = 0;
-    const ro = new ResizeObserver(() => { measureFiles(); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => layout()); });
-    fileEls.forEach(el => ro.observe($(".file__body", el)));
-  }
-
-  /* =========================================================
      COPIAR E-MAIL
      ========================================================= */
   $$("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
@@ -207,35 +164,37 @@
   }));
 
   /* =========================================================
-     LAYOUT DA ROLAGEM
+     ROLAGEM — uma tela por vez
      ========================================================= */
   const header = $("[data-header]"), wm = $("[data-wordmark]"), slot = $("[data-mark-slot]");
-  const work = $("[data-work]"), footer = $("[data-footer]");
+  const work = $("[data-work]"), pinEl = $("[data-pin]");
+  const screens = $$("[data-screen]");
   const wide = () => innerWidth > 760;
-  let M = {};   // medidas guardadas
+  let M = {};
+
+  /* o que entra quando a tela chega (em sequência) */
+  const RISE = ".screen__label, .svc__name, .svc__main > p, .svc__side > *, .faq__main > *, .acc--faq, .footer__sheet > *:not(.footer__fold)";
+  screens.forEach(sc => $$(RISE, sc).forEach((el, i) => { el.classList.add("rise"); el.style.setProperty("--i", i); }));
 
   function layout() {
     if (!work) return;
-    /* nome do hero: vivo só com movimento */
     root.classList.toggle("wm-live", !reduced);
-    /* faixa presa: só em telas largas, com movimento e na vista Grid */
+    root.classList.toggle("stack-live", !reduced);
     const pin = !reduced && wide() && view === "grid";
     root.classList.toggle("pin-live", pin);
     track.style.transform = "";
+    const vh = innerHeight;
     if (pin) {
-      const vh = innerHeight;
-      const dist = Math.max(0, track.scrollWidth - innerWidth);
-      M.dist = dist;
-      work.style.setProperty("--work-h", (vh + dist + vh) + "px");   // + uma tela para a folha azul subir por cima
-    } else work.style.removeProperty("--work-h");
-    measureFiles();
-    /* folhas: presas pelo pé, para a próxima deslizar por cima */
-    $$("[data-sheet]").forEach(s => s.style.setProperty("--stick", Math.min(0, innerHeight - s.offsetHeight) + "px"));
-    /* rodapé revelado por baixo */
-    root.classList.remove("has-footer-reveal");
-    const fh = footer.offsetHeight;
-    root.style.setProperty("--footer-h", fh + "px");
-    root.classList.toggle("has-footer-reveal", fh < innerHeight - 40 && wide());
+      M.dist = Math.max(0, track.scrollWidth - innerWidth);
+      work.style.setProperty("--work-h", (vh + M.dist + vh) + "px");   // + uma tela para a próxima deslizar por cima
+    } else { M.dist = 0; work.style.removeProperty("--work-h"); }
+    /* posição de cada tela no fluxo, sem as telas presas */
+    const st = root.classList.contains("stack-live");
+    root.classList.remove("stack-live");
+    M.pos = screens.map(sc => sc.getBoundingClientRect().top + scrollY);
+    root.classList.toggle("stack-live", st);
+    /* telas mais altas que a janela ficam presas pelo pé */
+    screens.forEach(sc => sc.style.setProperty("--stick", Math.min(0, vh - sc.offsetHeight) + "px"));
     /* nome: posição inicial e alvo no header */
     wm.style.transform = "";
     const a = wm.getBoundingClientRect(), b = slot.getBoundingClientRect();
@@ -244,41 +203,75 @@
   }
 
   const ease = t => 1 - Math.pow(1 - t, 3);
+  /* quanto a tela i está coberta pela seguinte (0 a 1) */
+  const coverOf = i => {
+    const next = screens[i + 1];
+    if (!next) return 0;
+    return clamp(1 - next.getBoundingClientRect().top / innerHeight, 0, 1);
+  };
+
   function onScroll() {
-    const y = scrollY;
-    /* 1. o nome encolhe e sobe até o header */
+    const y = scrollY, vh = innerHeight, stack = root.classList.contains("stack-live");
+    /* cada tela coberta afunda um pouco */
+    screens.forEach((sc, i) => {
+      const c = stack ? coverOf(i) : 0;
+      const target = sc === work ? pinEl : sc;
+      target.style.setProperty("--cover", c.toFixed(3));
+      if (sc.getBoundingClientRect().top < vh * .55) sc.classList.add("is-here");
+    });
+
+    /* 1. o nome encolhe enquanto a faixa de projetos cobre o hero */
+    const heroP = ease(clamp(y / (vh * .9), 0, 1));
     if (root.classList.contains("wm-live") && M.wm) {
-      const p = ease(clamp(y / (innerHeight * .55), 0, 1));
-      const s = 1 + (M.wm.s - 1) * p;
-      wm.style.transform = `translate(${M.wm.x * p}px, ${M.wm.y * p}px) scale(${s})`;
-      header.classList.toggle("is-solid", p > .98);
-    } else header.classList.toggle("is-solid", y > 8);
+      const s = 1 + (M.wm.s - 1) * heroP;
+      wm.style.transform = `translate(${M.wm.x * heroP}px, ${M.wm.y * heroP}px) scale(${s})`;
+    }
+    header.classList.toggle("is-compact", heroP > .5);
 
     /* 2. a faixa corre para a esquerda enquanto a página desce */
     if (root.classList.contains("pin-live") && M.dist) {
-      const top = work.offsetTop;
-      const p = clamp((y - top) / M.dist, 0, 1);
+      const p = clamp((y - work.offsetTop) / M.dist, 0, 1);
       track.style.transform = `translate3d(${-p * M.dist}px,0,0)`;
       work.style.setProperty("--p", p);
-      /* cada cópia num ritmo levemente diferente */
-      const vw = innerWidth;
-      $$(".plate", track).forEach((el, i) => {
+      const plates = $$(".plate", track), vw = innerWidth;
+      let current = 0;
+      plates.forEach((el, i) => {
         const r = el.getBoundingClientRect();
-        const c = (r.left + r.width / 2) / vw - .5;           // -0.5 (esquerda) … 0.5 (direita)
+        const c = (r.left + r.width / 2) / vw - .5;
+        if (r.left < vw * .5) current = i;
         const k = [10, -14, 18, -8, 14, -18, 8, -12, 16, -10, 12, -16][i % 12];
         el.style.transform = `translate3d(0, ${(c * k).toFixed(1)}px, 0)`;
       });
+      const cnt = $("[data-count]");
+      if (cnt) cnt.textContent = `${pad(current + 1)} / ${pad(plates.length)}`;
     }
 
-    /* 3. menu: seção atual · o header sai de cena no rodapé */
-    const atFooter = document.documentElement.scrollHeight - (y + innerHeight) < (footer.offsetHeight * .6);
-    let id = null;
-    $$("main [data-section]").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .45) id = s.dataset.section; });
-    if (atFooter) id = "contact";
+    /* 3. menu: tela atual · no contato o header sai de cena */
+    let cur = screens[0];
+    screens.forEach(sc => { if (sc.getBoundingClientRect().top <= vh * .5) cur = sc; });
+    const id = cur.dataset.section || null;
     $$("[data-nav]").forEach(a => a.dataset.nav === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-    const away = atFooter && root.classList.contains("has-footer-reveal");
+    const away = id === "contact" && screens[screens.length - 1].getBoundingClientRect().top < vh * .2;
     header.classList.toggle("is-away", away);
-    root.classList.toggle("header-away", away);   // o nome sai junto com o header
+    root.classList.toggle("header-away", away);
+  }
+
+  /* ímã: ao parar de rolar entre duas telas, termina a passagem */
+  let idle, snapping = false;
+  function snap() {
+    if (snapping || reduced || !root.classList.contains("stack-live")) return;
+    const vh = innerHeight;
+    for (let i = 0; i < screens.length - 1; i++) {
+      const c = coverOf(i);
+      if (c > .08 && c < .92) {
+        const top = screens[i + 1].getBoundingClientRect().top;
+        const to = c >= .5 ? scrollY + top : scrollY + top - vh;
+        snapping = true;
+        scrollTo({ top: Math.round(to), behavior: "smooth" });
+        setTimeout(() => { snapping = false; }, 700);
+        return;
+      }
+    }
   }
 
   /* links do menu: na faixa presa, "Work" leva ao começo dela */
@@ -286,8 +279,8 @@
     const t = $(a.getAttribute("href"));
     if (!t) return;
     e.preventDefault();
-    if (a.getAttribute("href") === "#faq") chooseFile(2);
-    const y = a.getAttribute("href") === "#contact" ? document.documentElement.scrollHeight : t.getBoundingClientRect().top + scrollY;
+    const k = screens.indexOf(t.closest("[data-screen]"));
+    const y = k >= 0 && M.pos ? M.pos[k] : t.getBoundingClientRect().top + scrollY;   // posição no fluxo (as telas presas não dizem onde estão)
     scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
   }));
 
@@ -295,14 +288,13 @@
   addEventListener("scroll", () => {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => { onScroll(); ticking = false; });
+    clearTimeout(idle); idle = setTimeout(snap, 160);
   }, { passive: true });
   let rz;
   addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
   addEventListener("load", layout);
 
   function start() {
-    arrangeFiles();
-    if (location.hash === "#faq") chooseFile(2);
     applyLang(store.get("nives-lang") === "pt" ? "pt" : "en");
     bindAccordions();
     setView(view);
