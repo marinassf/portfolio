@@ -195,12 +195,8 @@
     root.classList.toggle("stack-live", st);
     /* telas mais altas que a janela ficam presas pelo pé */
     screens.forEach(sc => sc.style.setProperty("--stick", Math.min(0, vh - sc.offsetHeight) + "px"));
-    /* nome: ocupa a largura exata da tela */
-    wm.style.transform = "";
-    root.style.removeProperty("--wm");
-    const r0 = wm.getBoundingClientRect(), fs0 = parseFloat(getComputedStyle(wm).fontSize);
-    if (r0.width) root.style.setProperty("--wm", (fs0 * (innerWidth - 2 * r0.left) / r0.width * .995).toFixed(2) + "px");
     /* nome: posição inicial e alvo no header */
+    wm.style.transform = "";
     const a = wm.getBoundingClientRect(), b = slot.getBoundingClientRect();
     M.wm = { x: b.left - a.left, y: b.top - a.top, s: b.width / a.width };
     onScroll();
