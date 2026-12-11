@@ -20,6 +20,16 @@
   const pad = n => String(n).padStart(2, "0");
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+
+  /* papel escaneado: se assets/paper.jpg existir, ele substitui o grão */
+  (() => {
+    const css = document.querySelector('link[href*="style.css"]');
+    if (!css) return;
+    const img = new Image();
+    img.onload = () => document.documentElement.classList.add("has-paper");
+    img.src = new URL("assets/paper.jpg", css.href).href;
+  })();
+
   /* abrindo direto do disco (file://): pastas viram .../index.html */
   if (location.protocol === "file:") {
     $$("a[href]").forEach(a => {
@@ -203,8 +213,12 @@
     root.classList.toggle("stack-live", st);
     /* telas mais altas que a janela ficam presas pelo pé */
     screens.forEach(sc => sc.style.setProperty("--stick", Math.min(0, vh - sc.offsetHeight) + "px"));
-    /* nome: posição inicial e alvo no header */
+    /* nome: ocupa a largura exata da tela (a medida depende da fonte) */
     wm.style.transform = "";
+    root.style.removeProperty("--wm");
+    const r0 = wm.getBoundingClientRect(), fs0 = parseFloat(getComputedStyle(wm).fontSize);
+    if (r0.width) root.style.setProperty("--wm", (fs0 * (innerWidth - 2 * r0.left) / r0.width * .995).toFixed(2) + "px");
+    /* nome: posição inicial e alvo no header */
     const a = wm.getBoundingClientRect(), b = slot.getBoundingClientRect();
     M.wm = { x: b.left - a.left, y: b.top - a.top, s: b.width / a.width };
     onScroll();

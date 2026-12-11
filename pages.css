@@ -192,3 +192,8 @@ html.motion [data-reveal="media"] img { transition: transform 1100ms var(--ease-
   .pb--credits dl { grid-template-columns: 1fr; }
   .pnext--prev, .pnext--next { grid-column: 1 / -1; }
 }
+
+/* títulos das páginas internas na Familjen Grotesk */
+.proj__name, .pb__title, .doc__head h1, .pnext__name, .enq__title, .enq__steptitle, .opt--card .opt__label, .review__head h3 {
+  font-weight: 600; letter-spacing: -.04em;
+}

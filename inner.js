@@ -10,6 +10,15 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const root = document.documentElement;
+
+  /* papel escaneado: se assets/paper.jpg existir, ele substitui o grão */
+  (() => {
+    const css = document.querySelector('link[href*="style.css"]');
+    if (!css) return;
+    const img = new Image();
+    img.onload = () => document.documentElement.classList.add("has-paper");
+    img.src = new URL("assets/paper.jpg", css.href).href;
+  })();
   root.classList.add("js");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = matchMedia("(hover: hover)").matches;
