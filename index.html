@@ -82,13 +82,16 @@
       <noscript><ul class="m"><li><a href="project.html?p=margem">01 Margem</a></li><li><a href="project.html?p=stoop">02 STOOP</a></li><li><a href="project.html?p=ladeira">03 Ladeira</a></li><li><a href="project.html?p=media-tarde">04 Media Tarde</a></li></ul></noscript>
     </section>
 
-    <!-- ================= SERVICES: pasta azul pó ================= -->
-    <section class="sheet folder folder--services" id="services" aria-labelledby="services-title" data-section="services" data-sheet>
-      <div class="folder__tab"><h2 class="hand" id="services-title" data-i18n="sv.title">What I do</h2><span class="m" data-i18n="sv.label">Services</span></div>
-      <span class="folder__paper" aria-hidden="true"></span>
-      <div class="folder__body services">
-
-      <article class="svc">
+    <!-- ================= SERVICES + FAQ: um arquivo de pastas com abas ================= -->
+    <section class="sheet files" id="services" aria-labelledby="services-title" data-section="services" data-sheet>
+      <h2 class="sr-only" id="services-title" data-i18n="sv.title">What I do</h2>
+      <div class="files__box" data-files>
+        <div class="file" data-file="0" style="--c:var(--f0)">
+          <button type="button" class="file__tab" id="tab-identity" aria-controls="panel-identity" aria-expanded="true"><span class="hand" data-i18n="sv1.name">Brand Identity</span></button>
+          <div class="file__body" role="region" id="panel-identity" aria-labelledby="tab-identity">
+            <div class="file__peek m" aria-hidden="true"><span data-i18n="sv1.i3">Logo system</span><span data-i18n="sv1.i4">Colour palette</span><span data-i18n="sv1.i5">Typography system</span><span data-i18n="sv1.i9">Brand guidelines</span></div>
+            <div class="file__inner">
+              <div class="svc">
         <div class="svc__main">
           <h3 class="serif svc__name" data-i18n="sv1.name">Brand Identity</h3>
           <p class="m"><span data-i18n="sv1.pkg">The Signature Package</span> — <span data-i18n="sv1.time">3–5 weeks</span></p>
@@ -105,9 +108,16 @@
             <li data-i18n="sv1.i8">Brand presentation &amp; mockups</li><li data-i18n="sv1.i9">Brand guidelines</li><li data-i18n="sv1.i10">Final brand assets</li>
           </ul>
         </div>
-      </article>
-
-      <article class="svc svc--b">
+      </div>
+            </div>
+          </div>
+        </div>
+        <div class="file" data-file="1" style="--c:var(--f1)">
+          <button type="button" class="file__tab" id="tab-graphic" aria-controls="panel-graphic" aria-expanded="false"><span class="hand" data-i18n="sv2.name">Graphic Design</span></button>
+          <div class="file__body" role="region" id="panel-graphic" aria-labelledby="tab-graphic">
+            <div class="file__peek m" aria-hidden="true"><span data-i18n="hero.t3">Editorial</span><span data-i18n="hero.t4">Packaging</span><span data-i18n="hero.t5">Print</span><span data-i18n="hero.t6">Digital</span></div>
+            <div class="file__inner">
+              <div class="svc svc--b">
         <div class="svc__main">
           <h3 class="serif svc__name" data-i18n="sv2.name">Graphic Design</h3>
           <p class="svc__lead serif" data-i18n="sv2.lead">Design across print and digital, from individual pieces to complete collections of branded materials.</p>
@@ -118,17 +128,18 @@
           <div class="acc acc--disc" data-disciplines></div>
           <a class="btn m" href="enquiry/?service=graphic"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-      </article>
       </div>
-    </section>
-
-    <!-- ================= FAQ: segunda pasta, com a aba mais à direita ================= -->
-    <section class="sheet folder folder--faq" id="faq" aria-labelledby="faq-title" data-section="services" data-sheet>
-      <div class="folder__tab"><h2 class="hand" id="faq-title" data-i18n="faq.title">Before we begin.</h2><span class="m">FAQ</span></div>
-      <span class="folder__paper" aria-hidden="true"></span>
-      <div class="folder__body faq">
-        <p class="m folder__intro" data-i18n="faq.intro">Process, timing, files and payment.</p>
-        <div class="acc acc--faq" data-acc-single>
+            </div>
+          </div>
+        </div>
+        <div class="file" data-file="2" style="--c:var(--f2)">
+          <button type="button" class="file__tab" id="tab-faq" aria-controls="panel-faq" aria-expanded="false"><span class="hand" data-i18n="faq.title">Before we begin.</span></button>
+          <div class="file__body" role="region" id="panel-faq" aria-labelledby="tab-faq">
+            <div class="file__peek m" aria-hidden="true"><span data-i18n="faq.intro">Process, timing, files and payment.</span></div>
+            <div class="file__inner">
+              <div class="faq">
+                <h3 class="serif faq__title" data-i18n="faq.title">Before we begin.</h3>
+                <div class="acc acc--faq" data-acc-single>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q1">How does the creative process work?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a1">It starts with a conversation and a short questionnaire. From there: research and creative direction, design concepts, refinements and, finally, guidelines and files. You see the thinking at every stage, not only the result.</p></div></details>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q2">How long does a brand identity take?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a2">Usually 3–5 weeks, depending on scope and on how quickly feedback comes back. You’ll get a clear schedule with the proposal.</p></div></details>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q3">Can I customise the Signature Package?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a3">Yes. The package is a starting point: items can be added or left out, and graphic design pieces can be folded into the same project.</p></div></details>
@@ -139,7 +150,12 @@
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q8">Do you work with international clients?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a8">Yes. Most of the work happens remotely, in English or Portuguese, across time zones.</p></div></details>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q9">How do we start?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a9">Start a project through the enquiry page. I’ll reply within two business days with a few questions and the next steps.</p></div></details>
         </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+      <span id="faq" class="files__anchor" aria-hidden="true"></span>
     </section>
   </main>
 

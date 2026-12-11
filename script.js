@@ -150,6 +150,49 @@
   }
 
   /* =========================================================
+     ARQUIVO — pastas com abas (serviços e FAQ)
+     ========================================================= */
+  const fileEls = $$("[data-file]");
+  let order = fileEls.map((_, i) => i).reverse();          // do fundo para a frente: a pasta 0 começa na frente
+  const front = () => fileEls[order[order.length - 1]];
+  function arrangeFiles() {
+    order.forEach((idx, k) => {
+      const el = fileEls[idx], depth = order.length - 1 - k, isFront = depth === 0;
+      el.style.setProperty("--depth", depth);
+      el.classList.toggle("is-front", isFront);
+      $(".file__tab", el).setAttribute("aria-expanded", String(isFront));
+      const body = $(".file__body", el);
+      body.inert = !isFront;
+      body.setAttribute("aria-hidden", String(!isFront));
+    });
+    measureFiles();
+  }
+  function measureFiles() {
+    const box = $("[data-files]"), f = front();
+    if (!box || !f) return;
+    const body = $(".file__body", f), tab = $(".file__tab", f);
+    const step = (parseFloat(getComputedStyle(box).getPropertyValue("--step")) || 0) * (fileEls.length - 1);   // a pasta da frente é a mais baixa
+    box.style.setProperty("--body-h", body.offsetHeight + "px");
+    box.style.setProperty("--box-h", step + tab.offsetHeight + body.offsetHeight + "px");
+  }
+  function chooseFile(i, focus) {
+    const el = fileEls[i];
+    if (!el || el === front()) return;
+    order = order.filter(x => x !== i).concat(i);
+    if (!reduced) { el.classList.remove("is-lifting"); void el.offsetWidth; el.classList.add("is-lifting"); setTimeout(() => el.classList.remove("is-lifting"), 600); }
+    arrangeFiles();
+    layout();
+    if (focus) $(".file__tab", el).focus();
+  }
+  fileEls.forEach((el, i) => $(".file__tab", el).addEventListener("click", () => chooseFile(i)));
+  /* a altura da pasta da frente muda quando uma pergunta abre: o arquivo acompanha */
+  if ("ResizeObserver" in window) {
+    let raf = 0;
+    const ro = new ResizeObserver(() => { measureFiles(); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => layout()); });
+    fileEls.forEach(el => ro.observe($(".file__body", el)));
+  }
+
+  /* =========================================================
      COPIAR E-MAIL
      ========================================================= */
   $$("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
@@ -185,6 +228,7 @@
       M.dist = dist;
       work.style.setProperty("--work-h", (vh + dist + vh) + "px");   // + uma tela para a folha azul subir por cima
     } else work.style.removeProperty("--work-h");
+    measureFiles();
     /* folhas: presas pelo pé, para a próxima deslizar por cima */
     $$("[data-sheet]").forEach(s => s.style.setProperty("--stick", Math.min(0, innerHeight - s.offsetHeight) + "px"));
     /* rodapé revelado por baixo */
@@ -242,6 +286,7 @@
     const t = $(a.getAttribute("href"));
     if (!t) return;
     e.preventDefault();
+    if (a.getAttribute("href") === "#faq") chooseFile(2);
     const y = a.getAttribute("href") === "#contact" ? document.documentElement.scrollHeight : t.getBoundingClientRect().top + scrollY;
     scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
   }));
@@ -256,6 +301,8 @@
   addEventListener("load", layout);
 
   function start() {
+    arrangeFiles();
+    if (location.hash === "#faq") chooseFile(2);
     applyLang(store.get("nives-lang") === "pt" ? "pt" : "en");
     bindAccordions();
     setView(view);

@@ -176,37 +176,53 @@ html.pin-live .plate { will-change: transform; }
 .ix .muted { color: var(--muted); }
 
 /* =========================================================
-   PASTAS — serviços e FAQ são pastas de arquivo: uma desliza
-   por cima da outra, com as abas em posições diferentes
+   ARQUIVO — serviços e FAQ em pastas com abas, uma atrás da outra.
+   Clicar numa aba traz aquela pasta para a frente.
    ========================================================= */
 .sheet { position: relative; z-index: 2; }
 html.pin-live .sheet { position: sticky; top: var(--stick, 0px); }
-html.pin-live .folder--services { margin-top: -100vh; margin-top: -100svh; }
-.folder { --c: var(--powder); --tab-x: var(--m); padding-top: 34px; filter: drop-shadow(0 -8px 16px rgba(30, 29, 27, .14)); }
-.folder--faq { --c: var(--sky); --tab-x: calc(var(--m) + 28%); z-index: 3; margin-top: clamp(40px, 5vw, 80px); }
-.folder__tab {
-  position: relative; z-index: 2; display: inline-flex; align-items: baseline; gap: 16px;
-  margin-left: var(--tab-x); padding: 14px 26px 12px 22px; background: var(--c); border-radius: 12px 0 0 0;
+html.pin-live .files { margin-top: -100vh; margin-top: -100svh; }
+.files { --f0: #A9C3D9; --f1: #BCD0E1; --f2: #D2DEE9; --step: 54px; --top: calc(var(--hh) + 12px); padding-top: var(--top); }   /* as abas ficam logo abaixo do header */
+.files__box { position: relative; height: var(--box-h, auto); }
+.file {
+  --tx: var(--m); position: absolute; left: 0; right: 0;
+  top: calc((2 - var(--depth, 0)) * var(--step)); z-index: calc(5 - var(--depth, 0));
+  transition: top 560ms var(--ease-out);
+  filter: drop-shadow(0 -6px 12px rgba(30, 29, 27, .13));
 }
-.folder__tab::after { content: ""; position: absolute; top: 0; bottom: 0; right: -30px; width: 52px; background: var(--c); border-radius: 0 12px 0 0; transform: skewX(32deg); transform-origin: bottom; }
-.folder__tab h2 { font-size: clamp(26px, 2.4vw, 36px); line-height: 1; }
-.folder__tab .m { position: relative; z-index: 1; color: #34414E; }
-/* uma folha de papel aparecendo para fora da pasta */
-.folder__paper {
-  position: absolute; z-index: 0; top: 6px; right: 9%; width: min(30%, 420px); height: 120px;
-  background: var(--print); transform: rotate(-1.6deg); box-shadow: 0 1px 2px rgba(30, 29, 27, .14);
+.file[data-file="1"] { --tx: 36%; }
+.file[data-file="2"] { --tx: 67%; }
+.file.is-lifting { animation: file-lift 560ms var(--ease-out); }
+@keyframes file-lift { 35% { transform: translateY(-38px); } }
+.file__tab {
+  position: relative; display: inline-flex; align-items: center; margin-left: var(--tx);
+  min-width: 220px; padding: 12px 40px 10px 22px; background: var(--c); border-radius: 14px 14px 0 0;
+  transition: transform var(--t-hover) var(--ease);
 }
-.folder--faq .folder__paper { right: auto; left: 64%; width: min(24%, 320px); transform: rotate(1.4deg); }
-.folder__body { position: relative; z-index: 1; background: var(--c); border-radius: 0 14px 0 0; margin-top: -1px; padding: 52px var(--m) clamp(80px, 8vw, 120px); }
+.file__tab .hand { font-size: clamp(22px, 2vw, 30px); line-height: 1; }
+.file:not(.is-front) .file__tab:hover { transform: translateY(-5px); }
+.file.is-front .file__tab { cursor: default; }
+.file__body { position: relative; margin-top: -1px; background: var(--c); border-radius: 0 14px 0 0; height: var(--body-h, auto); overflow: hidden; }
+.file[data-file="1"] .file__body, .file[data-file="2"] .file__body { border-radius: 14px 14px 0 0; }
+.file.is-front .file__body { height: auto; overflow: visible; min-height: calc(100vh - var(--top) - 2 * var(--step) - 52px); min-height: calc(100svh - var(--top) - 2 * var(--step) - 52px); }   /* a pasta cobre a tela inteira */
+/* tiras de papel que aparecem na borda de cada pasta */
+.file__peek { display: flex; gap: 8px; flex-wrap: wrap; height: var(--step); align-items: center; padding: 0 var(--m); overflow: hidden; }
+.file__peek span { background: var(--print); padding: 6px 10px; box-shadow: 0 1px 2px rgba(30, 29, 27, .12); }
+.file__peek span:nth-child(odd) { transform: rotate(-1deg); }
+.file__peek span:nth-child(even) { transform: rotate(1.2deg) translateY(2px); }
+.file__inner { padding: 30px var(--m) clamp(80px, 8vw, 120px); }
+.file:not(.is-front) .file__inner { visibility: hidden; }
+html.motion .file.is-front .file__inner { animation: file-in 480ms var(--ease-out) 120ms both; }
+@keyframes file-in { from { opacity: 0; transform: translateY(10px); } }
+.files__anchor { position: absolute; top: 0; }
 
 /* serviços */
-.services { display: grid; gap: clamp(64px, 7vw, 110px); }
 .svc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 40px; align-items: start; }
 .svc__main { grid-column: 1 / 7; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .svc__side { grid-column: 8 / 12; display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
-.svc--b .svc__main { grid-column: 3 / 8; }
-.svc--b .svc__side { grid-column: 9 / 13; }
-.svc__name { font-size: clamp(64px, 7vw, 104px); line-height: .86; }
+.svc--b .svc__main { grid-column: 1 / 7; }
+.svc--b .svc__side { grid-column: 8 / 12; }
+.svc__name, .faq__title { font-size: clamp(64px, 7vw, 104px); line-height: .86; }
 .svc__lead { font-size: clamp(21px, 1.4vw + 6px, 26px); line-height: 1.18; max-width: 24em; }
 .svc__note { color: #34414E; max-width: 40ch; }
 .svc__label { color: #34414E; }
@@ -232,9 +248,9 @@ html.pin-live .folder--services { margin-top: -100vh; margin-top: -100svh; }
 .acc--faq .acc__a p { padding: 0 0 20px; font-size: 19px; line-height: 1.32; max-width: 34em; color: #2E3A46; }
 
 /* FAQ */
-.faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
-.folder__intro { grid-column: 1 / 4; color: #34414E; }
-.acc--faq { grid-column: 5 / 13; }
+.faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 32px; align-items: start; }
+.faq__title { grid-column: 1 / 5; }
+.acc--faq { grid-column: 6 / 13; }
 
 /* =========================================================
    RODAPÉ — folha dobrada, parada por baixo do conteúdo
@@ -271,8 +287,7 @@ html.has-footer-reveal .footer { position: fixed; left: 0; right: 0; bottom: 0; 
   .hero__note { top: calc(var(--hh) + 2px); }
   .svc__main, .svc--b .svc__main { grid-column: 1 / -1; }
   .svc__side, .svc--b .svc__side { grid-column: 1 / -1; padding-top: 0; }
-  .folder__intro, .acc--faq { grid-column: 1 / -1; }
-  .folder__intro { margin-bottom: 18px; }
+  .faq__title, .acc--faq { grid-column: 1 / -1; }
   .footer__title, .footer__note, .footer__cta, .footer__info { grid-column: 1 / -1; }
   .footer__info { text-align: left; }
   .ix { grid-template-columns: 3em minmax(0, 1fr) 4em 1.2em; }
@@ -287,9 +302,12 @@ html.has-footer-reveal .footer { position: fixed; left: 0; right: 0; bottom: 0; 
   .hero__tape { left: var(--m); bottom: 28px; }
   .plate { --ph: 52vw; }
   .acc--disc .acc__a ul { columns: 1; }
-  .folder--faq { --tab-x: calc(var(--m) + 12%); }
-  .folder__paper { height: 90px; }
-  .folder__tab { padding: 12px 18px 10px 16px; }
+  .files { --step: 46px; }
+  .file[data-file="1"] { --tx: 34%; }
+  .file[data-file="2"] { --tx: 67%; }
+  .file__tab { min-width: 0; width: calc(33% - var(--m)); padding: 10px 10px 8px 12px; }
+  .file__tab .hand { font-size: 17px; }
+  .file__peek span:nth-child(n+3) { display: none; }
 }
 
 /* sem a faixa presa (celular, movimento reduzido): rolagem lateral nativa */
