@@ -34,6 +34,7 @@
   --hh: 128px;                         /* altura do header */
   --wm: min(23.4vw, 420px);            /* tamanho do nome no hero */
   --mark: 26px;                        /* tamanho do nome no header */
+  --wm-bottom: clamp(24px, 3.4vh, 44px);   /* distância do nome até o pé da tela */
 
   --t-hover: 300ms;
   --t-acc: 420ms;
@@ -106,12 +107,11 @@ html.curtain-in .curtain.is-leaving { transition: transform var(--t-page) var(--
 .header.is-away { transform: translateY(-120%); }
 .header__mark { grid-column: 1 / 4; font-family: var(--serif); font-size: var(--mark); line-height: .8; letter-spacing: -.02em; white-space: nowrap; }
 html.wm-live .header__markText { opacity: 0; }   /* o nome do hero vira o nome do header */
-.header__about { grid-column: 4 / 7; max-width: 32ch; }
 .header__services { grid-column: 7 / 9; }
 .header__services li:not(:first-child) { color: var(--muted); }
 .header__enq { grid-column: 9 / 11; }
-.header__about, .header__services, .header__enq { transition: opacity 400ms var(--ease), visibility 400ms; }
-.header.is-compact .header__about, .header.is-compact .header__services, .header.is-compact .header__enq { opacity: 0; visibility: hidden; }
+.header__services, .header__enq { transition: opacity 400ms var(--ease), visibility 400ms; }
+.header.is-compact .header__services, .header.is-compact .header__enq { opacity: 0; visibility: hidden; }
 .header__enq a:hover, .header__nav a:hover { color: var(--pen); }
 .header__nav { grid-column: 11 / 12; display: grid; }
 .header__nav a { width: max-content; }
@@ -155,16 +155,22 @@ html.motion [data-screen].is-here .rise { opacity: 1; transform: none; transitio
 .wordmark {
   display: inline-block; font-family: var(--serif); font-size: var(--wm); line-height: .8; letter-spacing: -.025em; white-space: nowrap;
   transform-origin: 0 0; transition: opacity 300ms var(--ease);
-  position: absolute; z-index: 2; left: var(--m); top: calc(100vh - clamp(28px, 4vh, 48px) - var(--wm) * .8); top: calc(100svh - clamp(28px, 4vh, 48px) - var(--wm) * .8);
+  position: absolute; z-index: 2; left: var(--m); top: calc(100vh - var(--wm-bottom) - var(--wm) * .8); top: calc(100svh - var(--wm-bottom) - var(--wm) * .8);
 }
 html.wm-live .wordmark { position: fixed; z-index: 110; pointer-events: none; will-change: transform; }
 html.header-away .wordmark { opacity: 0; }
-.hero__note { position: absolute; left: 61%; bottom: calc(clamp(28px, 4vh, 48px) + var(--wm) * .8 + 6px); font-size: clamp(22px, 2.6vw, 38px); line-height: 1; transform: rotate(-6deg); }
-.hero__tape { position: absolute; left: 9%; top: 36%; padding: 9px 22px; transform: rotate(-3deg); font-weight: 500; letter-spacing: .24em; }
-html.motion .hero__note { clip-path: inset(-20% 100% -20% 0); }
-html.motion.is-ready .hero__note { clip-path: inset(-20% 0 -20% 0); transition: clip-path 1400ms cubic-bezier(.45, .1, .3, 1) 300ms; }
-html.motion .hero__tape { opacity: 0; transform: rotate(-9deg) translateY(-8px); }
-html.motion.is-ready .hero__tape { opacity: 1; transform: rotate(-3deg); transition: opacity 400ms var(--ease) 900ms, transform 700ms var(--ease-out) 900ms; }
+/* frase de apresentação e a linha logo acima do nome */
+.hero__lead { position: absolute; left: var(--m); top: 34%; max-width: 15em; font-size: clamp(30px, 3.1vw, 48px); line-height: 1.04; letter-spacing: -.02em; }
+.hero__row {
+  position: absolute; left: var(--m); right: var(--m); bottom: calc(var(--wm-bottom) + var(--wm) * .8 + 22px);
+  display: flex; justify-content: space-between; gap: 20px; padding-top: 10px; border-top: 1px solid var(--rule);
+}
+html.motion .hero__lead, html.motion .hero__row { opacity: 0; transform: translateY(14px); }
+html.motion.is-ready .hero__lead, html.motion.is-ready .hero__row { opacity: 1; transform: none; transition: opacity 800ms var(--ease-out), transform 900ms var(--ease-out); }
+html.motion.is-ready .hero__lead { transition-delay: 150ms; }
+html.motion.is-ready .hero__row { transition-delay: 320ms; }
+html.motion .wordmark { clip-path: inset(0 0 100% 0); }
+html.motion.is-ready .wordmark { clip-path: inset(-10% -10% -20% -10%); transition: clip-path 1100ms var(--ease-out), opacity 300ms var(--ease); }
 
 /* =========================================================
    2 · PROJETOS — faixa horizontal presa enquanto a página rola
@@ -273,7 +279,7 @@ html.pin-live .work__pin { position: sticky; top: 0; height: 100vh; height: 100s
    TABLET e CELULAR
    ========================================================= */
 @media (max-width: 1024px) {
-  .header__about, .header__services, .header__enq { display: none; }
+  .header__services, .header__enq { display: none; }
   .header { align-items: center; padding-top: 18px; }
   .header__mark { grid-column: 1 / 5; }
   .header__nav { grid-column: 5 / 11; display: flex; gap: 18px; justify-content: flex-end; white-space: nowrap; }
@@ -291,8 +297,8 @@ html.pin-live .work__pin { position: sticky; top: 0; height: 100vh; height: 100s
   :root { --wm: 23vw; }
   .header__nav { gap: 12px; grid-column: 6 / 11; }
   .header__mark { grid-column: 1 / 6; }
-  .hero__note { left: auto; right: var(--m); }
-  .hero__tape { left: var(--m); top: 30%; }
+  .hero__lead { top: 26%; font-size: 30px; }
+  .hero__row { flex-direction: column; gap: 4px; }
   .plate { --ph: 52vw; }
   .svc__list, .acc--disc .acc__a ul { columns: 1; }
   .work__foot > span:last-child { display: none; }
