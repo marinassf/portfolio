@@ -160,21 +160,17 @@ html.motion [data-screen].is-here .rise { opacity: 1; transform: none; transitio
 html.wm-live .wordmark { position: fixed; z-index: 110; pointer-events: none; will-change: transform; }
 html.header-away .wordmark { opacity: 0; }
 
-/* status do estúdio, no alto à esquerda do hero */
-.status { position: absolute; left: var(--m); top: clamp(150px, 24vh, 240px); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+/* status do estúdio (no rodapé): hora no Brasil, clima e expediente */
+.status { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 8px; }
 .status__line { font-size: clamp(20px, 1.5vw, 24px); line-height: 1.2; display: flex; align-items: center; gap: .35em; }
 .status__line time { font-variant-numeric: tabular-nums; }
 .status__sep { color: var(--muted); }
 .status__icon { display: inline-flex; width: 1em; height: 1em; }
 .status__icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.status__pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 18px 9px 12px; border: 1px solid var(--ink); border-radius: 999px; }
+.status__pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; padding: 9px 18px 9px 12px; border: 1px solid var(--ink); border-radius: 999px; }
 .status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
 .status__pill.is-open .status__dot { background: var(--pen); box-shadow: 0 0 0 3px rgba(44, 62, 158, .18); animation: pulse 2.4s var(--ease) infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(44, 62, 158, 0); } }
-.status__tag { margin-top: 10px; max-width: 24ch; }
-.footer__cta .status__pill { margin-top: 0; }
-html.motion .status { opacity: 0; transform: translateY(12px); }
-html.motion.is-ready .status { opacity: 1; transform: none; transition: opacity 800ms var(--ease-out) 200ms, transform 900ms var(--ease-out) 200ms; }
 
 /* e-mail que se copia ao clicar, com balão */
 [data-copy] { position: relative; cursor: copy; }
@@ -310,8 +306,6 @@ html.pin-live .work__pin { position: sticky; top: 0; height: 100vh; height: 100s
 }
 @media (max-width: 640px) {
   :root { --wm: 23vw; }
-  .status { top: 112px; }
-  .status__line { font-size: 19px; }
   .header__nav { gap: 12px; grid-column: 6 / 11; }
   .header__mark { grid-column: 1 / 6; }
   .plate { --ph: 52vw; }

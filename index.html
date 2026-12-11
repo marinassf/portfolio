@@ -56,12 +56,6 @@
     <!-- 1 ============ HERO ============ -->
     <h1 class="wordmark" data-wordmark>Nives Studio</h1>
     <section class="screen hero" id="top" aria-label="Nives Studio" data-screen>
-      <!-- status do estúdio: hora, clima e expediente (atualizados pelo script.js) -->
-      <div class="status">
-        <p class="status__line serif"><span>Brasil</span> <span class="status__sep" aria-hidden="true">•</span> <time data-clock>--:--:--</time></p>
-        <p class="status__line serif" data-weather hidden><span data-temp></span> <span data-wlabel></span> <span class="status__icon" data-wicon aria-hidden="true"></span></p>
-        <p class="status__tag m muted" data-i18n="f.indep">Independent graphic design.</p>
-      </div>
     </section>
 
     <!-- 2 ============ WORK: faixa horizontal guiada pela rolagem ============ -->
@@ -159,7 +153,11 @@
         <div class="footer__cta">
           <a class="btn m" href="enquiry/"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
           <p class="m muted" data-i18n="ct.status">Currently booking from February 2027.</p>
-          <p class="status__pill m" data-office><span class="status__dot" aria-hidden="true"></span><span data-office-text>&nbsp;</span></p>
+          <div class="status">
+            <p class="status__line serif"><span>Brasil</span> <span class="status__sep" aria-hidden="true">•</span> <time data-clock>--:--:--</time></p>
+            <p class="status__line serif" data-weather hidden><span data-temp></span> <span data-wlabel></span> <span class="status__icon" data-wicon aria-hidden="true"></span></p>
+            <p class="status__pill m" data-office><span class="status__dot" aria-hidden="true"></span><span data-office-text>&nbsp;</span></p>
+          </div>
         </div>
         <div class="footer__info m">
           <p class="copy-mail"><a href="mailto:hello@nives.studio" data-copy="hello@nives.studio">hello@nives.studio</a><span class="sr-only" aria-live="polite" data-copy-live></span></p>
@@ -175,6 +173,7 @@
   <script src="data.js?v=3" defer></script>
   <script src="translations.js?v=3" defer></script>
   <script src="script.js?v=1" defer></script>
+  <script src="status.js?v=1" defer></script>
   <script src="motion.js?v=3" defer></script>
 </body>
 </html>

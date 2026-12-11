@@ -64,7 +64,11 @@
       <div class="footer__cta">
         <a class="btn m" href="../"><span class="arrow" aria-hidden="true">←</span> Nives Studio</a>
         <p class="m muted" data-i18n="ct.status">Currently booking from February 2027.</p>
-        <p class="status__pill m" data-pill><span class="status__dot" aria-hidden="true"></span><span data-pill-state>&nbsp;</span><time data-clock-short hidden></time></p>
+        <div class="status">
+          <p class="status__line serif"><span>Brasil</span> <span class="status__sep" aria-hidden="true">•</span> <time data-clock>--:--:--</time></p>
+          <p class="status__line serif" data-weather hidden><span data-temp></span> <span data-wlabel></span> <span class="status__icon" data-wicon aria-hidden="true"></span></p>
+          <p class="status__pill m" data-office><span class="status__dot" aria-hidden="true"></span><span data-office-text>&nbsp;</span></p>
+        </div>
       </div>
       <div class="footer__info m">
         <p class="copy-mail"><a href="mailto:hello@nives.studio" data-copy="hello@nives.studio">hello@nives.studio</a><span class="sr-only" aria-live="polite" data-copy-live></span></p>
@@ -81,6 +85,7 @@
   <script src="../enquiry-data.js?v=2" defer></script>
   <script src="../enquiry.js?v=2" defer></script>
   <script src="../inner.js?v=3" defer></script>
+  <script src="../status.js?v=1" defer></script>
   <script src="../motion.js?v=2" defer></script>
 </body>
 </html>
