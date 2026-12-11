@@ -239,19 +239,23 @@
   /* =========================================================
      COPIAR E-MAIL
      ========================================================= */
-  $$("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
-    const label = $("[data-copy-label]", btn), live = $("[data-copy-live]");
+  /* clicar no e-mail copia o endereço e mostra um balão (igual à home) */
+  $$("[data-copy]").forEach(el => el.addEventListener("click", async e => {
+    e.preventDefault();
     let ok = false;
-    try { await navigator.clipboard.writeText(btn.dataset.copy); ok = true; }
-    catch (e) {
-      const t = document.createElement("textarea"); t.value = btn.dataset.copy; document.body.append(t); t.select();
+    try { await navigator.clipboard.writeText(el.dataset.copy); ok = true; }
+    catch (err) {
+      const t = document.createElement("textarea"); t.value = el.dataset.copy; document.body.append(t); t.select();
       try { ok = document.execCommand("copy"); } catch (_) {} t.remove();
     }
     const msg = ok ? UI[L()].copied : UI[L()].copyFail;
-    label.textContent = msg; if (live) live.textContent = msg;
-    btn.classList.toggle("is-done", ok);
-    clearTimeout(btn._t);
-    btn._t = setTimeout(() => { label.textContent = UI[L()].copy; btn.classList.remove("is-done"); }, 1800);
+    let b = el.querySelector(".bubble");
+    if (!b) { b = document.createElement("span"); b.className = "bubble"; b.setAttribute("aria-hidden", "true"); el.append(b); }
+    b.textContent = msg;
+    requestAnimationFrame(() => b.classList.add("is-on"));
+    const live = $("[data-copy-live]"); if (live) live.textContent = msg;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => b.classList.remove("is-on"), 1600);
   }));
 
   /* =========================================================
