@@ -171,7 +171,8 @@ html.header-away .wordmark { opacity: 0; }
 .status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
 .status__pill.is-open .status__dot { background: var(--pen); box-shadow: 0 0 0 3px rgba(44, 62, 158, .18); animation: pulse 2.4s var(--ease) infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(44, 62, 158, 0); } }
-.status__tag { margin-top: 14px; max-width: 24ch; }
+.status__tag { margin-top: 10px; max-width: 24ch; }
+.footer__cta .status__pill { margin-top: 0; }
 html.motion .status { opacity: 0; transform: translateY(12px); }
 html.motion.is-ready .status { opacity: 1; transform: none; transition: opacity 800ms var(--ease-out) 200ms, transform 900ms var(--ease-out) 200ms; }
 
