@@ -232,7 +232,9 @@
     $$("main [data-section]").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .45) id = s.dataset.section; });
     if (atFooter) id = "contact";
     $$("[data-nav]").forEach(a => a.dataset.nav === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-    header.classList.toggle("is-away", atFooter && root.classList.contains("has-footer-reveal"));
+    const away = atFooter && root.classList.contains("has-footer-reveal");
+    header.classList.toggle("is-away", away);
+    root.classList.toggle("header-away", away);   // o nome sai junto com o header
   }
 
   /* links do menu: na faixa presa, "Work" leva ao começo dela */

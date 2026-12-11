@@ -82,12 +82,11 @@
       <noscript><ul class="m"><li><a href="project.html?p=margem">01 Margem</a></li><li><a href="project.html?p=stoop">02 STOOP</a></li><li><a href="project.html?p=ladeira">03 Ladeira</a></li><li><a href="project.html?p=media-tarde">04 Media Tarde</a></li></ul></noscript>
     </section>
 
-    <!-- ================= SERVICES: folha azul ================= -->
-    <section class="sheet services" id="services" aria-labelledby="services-title" data-section="services" data-sheet>
-      <div class="services__top">
-        <h2 class="hand services__label" id="services-title" data-i18n="sv.title">What I do</h2>
-        <p class="m" data-i18n="sv.label">Services</p>
-      </div>
+    <!-- ================= SERVICES: pasta azul pó ================= -->
+    <section class="sheet folder folder--services" id="services" aria-labelledby="services-title" data-section="services" data-sheet>
+      <div class="folder__tab"><h2 class="hand" id="services-title" data-i18n="sv.title">What I do</h2><span class="m" data-i18n="sv.label">Services</span></div>
+      <span class="folder__paper" aria-hidden="true"></span>
+      <div class="folder__body services">
 
       <article class="svc">
         <div class="svc__main">
@@ -120,12 +119,14 @@
           <a class="btn m" href="enquiry/?service=graphic"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
+      </div>
     </section>
 
-    <!-- ================= FAQ: pasta ================= -->
-    <section class="sheet folder" id="faq" aria-labelledby="faq-title" data-section="services" data-sheet>
-      <h2 class="folder__tab serif" id="faq-title" data-i18n="faq.title">Before we begin.</h2>
-      <div class="folder__body">
+    <!-- ================= FAQ: segunda pasta, com a aba mais à direita ================= -->
+    <section class="sheet folder folder--faq" id="faq" aria-labelledby="faq-title" data-section="services" data-sheet>
+      <div class="folder__tab"><h2 class="hand" id="faq-title" data-i18n="faq.title">Before we begin.</h2><span class="m">FAQ</span></div>
+      <span class="folder__paper" aria-hidden="true"></span>
+      <div class="folder__body faq">
         <p class="m folder__intro" data-i18n="faq.intro">Process, timing, files and payment.</p>
         <div class="acc acc--faq" data-acc-single>
           <details class="acc__item"><summary class="acc__q"><span data-i18n="q1">How does the creative process work?</span><span class="acc__sign" aria-hidden="true"></span></summary><div class="acc__a"><p data-i18n="a1">It starts with a conversation and a short questionnaire. From there: research and creative direction, design concepts, refinements and, finally, guidelines and files. You see the thinking at every stage, not only the result.</p></div></details>
