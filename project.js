@@ -47,10 +47,9 @@
     const next = PROJECTS[(idx + 1) % PROJECTS.length];
     const card = (p, dir) => `
       <a class="pnext pnext--${dir}" href="project.html?p=${p.slug}">
-        <span class="pnext__row"><span>${esc(p.name)}</span><span>${esc(t(p.discipline) || "")}</span></span>
-        <span class="print"><span class="media" data-reveal="media" style="display:block"><img src="${imgSrc(p.cover, 1400)}" alt="" loading="lazy" decoding="async"></span></span>
-        <span class="pnext__arrow">${dir === "prev" ? `<span class="arrow" aria-hidden="true">←</span> ${UI[lang()].prev}` : `${UI[lang()].next} <span class="arrow" aria-hidden="true">→</span>`}</span>
-      </a>`;
+        <span class="pnext__label">${dir === "prev" ? `<span class="arrow" aria-hidden="true">←</span> ${UI[lang()].prev}` : `${UI[lang()].next} <span class="arrow" aria-hidden="true">→</span>`}</span>
+        <span class="pnext__name">${esc(p.name)}</span>
+      </a>`;   // só os nomes, sem prévia de imagem
     return card(prev, "prev") + card(next, "next");
   }
 

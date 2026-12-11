@@ -107,17 +107,13 @@ html.motion [data-reveal="media"] img { transition: transform 1100ms var(--ease-
 .slider__btn--next { right: 10px; }
 .slider__count { position: absolute; left: clamp(14px, 1.4vw, 20px); bottom: 14px; color: var(--muted); }
 
-.proj__next { margin-top: clamp(100px, 10vw, 160px); row-gap: 20px; }
-.pnext { display: grid; gap: 10px; }
+.proj__next { margin-top: clamp(100px, 10vw, 160px); row-gap: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.pnext { display: flex; flex-direction: column; gap: 8px; }
 .pnext--prev { grid-column: 1 / 7; }
-.pnext--next { grid-column: 7 / 13; }
-.pnext__row { display: flex; justify-content: space-between; gap: 1em; }
-.pnext__row span:last-child { color: var(--muted); }
-.pnext .media { aspect-ratio: 16 / 10; }
-.pnext .media img { transition: transform 900ms var(--ease-out); }
-.pnext:hover .media img { transform: scale(1.03); }
-.pnext__arrow { color: var(--pen); }
-.pnext--next .pnext__arrow { justify-self: end; }
+.pnext--next { grid-column: 7 / 13; align-items: flex-end; text-align: right; }
+.pnext__label { color: var(--muted); }
+.pnext__name { font-family: var(--serif); font-size: clamp(36px, 4vw, 64px); line-height: .9; letter-spacing: -.02em; text-transform: none; transition: color var(--t-hover) var(--ease); }
+.pnext:hover .pnext__name { color: var(--pen); }
 
 /* =========================================================
    PRÉ-BRIEFING — folha azul clara por trás do formulário
@@ -146,9 +142,16 @@ html.motion [data-reveal="media"] img { transition: transform 1100ms var(--ease-
 /* =========================================================
    RODAPÉ das páginas internas: a mesma folha dobrada da home
    ========================================================= */
+/* versão reduzida: a mesma folha, mais baixa, com os contatos numa linha */
 .pfoot { display: block; padding: clamp(100px, 12vw, 180px) var(--m) var(--m); }
-.pfoot .footer__sheet { min-height: 0; }
-.pfoot .footer__title { font-size: clamp(48px, 7vw, 110px); }
+.pfoot .footer__sheet { min-height: 0; grid-template-rows: auto auto auto; padding: clamp(22px, 2.6vw, 36px) clamp(20px, 2.6vw, 36px) clamp(18px, 2vw, 26px); row-gap: clamp(18px, 2vw, 26px); }
+.pfoot .footer__title { grid-column: 1 / 9; font-size: clamp(34px, 3.6vw, 56px); line-height: .9; }
+.pfoot .footer__note { grid-column: 9 / 13; justify-self: end; font-size: clamp(18px, 1.4vw, 22px); padding-bottom: 4px; }
+.pfoot .footer__fold { margin: 0 calc(-1 * clamp(20px, 2.6vw, 36px)); }
+.pfoot .footer__cta { grid-column: 1 / 5; flex-direction: row; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pfoot .footer__info { grid-column: 5 / 13; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: 10px 32px; }
+.pfoot .footer__info br { display: none; }
+.pfoot .footer__info p > span ~ span::before, .pfoot .footer__info p > a ~ a::before { content: " · "; }
 .pfoot .footer__title, .pfoot .footer__note, .footer__sheet .serif { text-transform: none; letter-spacing: -.03em; }
 .pfoot .footer__note { letter-spacing: 0; }
 
@@ -168,6 +171,7 @@ html.motion [data-reveal="media"] img { transition: transform 1100ms var(--ease-
   .pb--credits dl { grid-column: 3 / 9; }
   .pnext--prev { grid-column: 1 / 5; }
   .pnext--next { grid-column: 5 / 9; }
+  .pfoot .footer__title, .pfoot .footer__note, .pfoot .footer__cta, .pfoot .footer__info { grid-column: 1 / -1; justify-self: start; justify-content: flex-start; }
   .doc__head h1 { grid-column: 1 / -1; }
   .doc__head p { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
   .doc__body { grid-column: 1 / -1; }
