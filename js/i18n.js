@@ -11,40 +11,42 @@
 
 const I18N = {
   en: {
+    "footer.sign": "Independently designed in Brazil. Available worldwide.",
     /* ---------- geral ---------- */
     "footer.faq": "FAQ",
     "footer.enquiries": "Project enquiries",
     "footer.hand": "new projects ↑",
-    "footer.about": "Nives Studio is an independent brand identity and graphic design studio led by Marina Santana. Based in Brazil, working worldwide.",
-    "services.lede": "The studio works on two fronts: identity systems built on a clear strategy, and the pieces that take them into the world — print, packaging and digital. Every project is led by Marina, from the first conversation to the final files.",
-    "intro.b": "Brands with a point of view.",
-    "intro.a": "Independent design studio, based in Brazil.",
-    "meta.title": "Nives Studio — Visual identity & graphic design",
+    "footer.about": "Have something in mind? Let's talk.",
+    "services.lede": "The studio works on two fronts: identity systems built on a clear strategy, and the pieces that take them into the world: print, packaging and digital. Every project is led by Marina, from the first conversation to the final files.",
+    "intro.b": "Based in Brazil, working across borders.",
+    "intro.a": "Independent practice in visual identity and graphic design.",
+    "meta.title": "Nives Studio | Visual identity & graphic design",
     "meta.description": "Nives Studio is an independent brand identity and graphic design studio led by Marina Santana. Based in Brazil, working worldwide.",
-    "meta.services": "Services — Nives Studio",
+    "meta.services": "Ways to work together | Nives Studio",
+    "meta.prebrief": "Project inquiry | Nives Studio",
     "nav.skip": "Skip to content",
     "nav.work": "Projects",
     "nav.services": "Services",
     "nav.contact": "Contact",
 
 
-    "work.view": "Open project ↗",
+    "work.view": "Open project",
 
 
     /* ---------- serviços ---------- */
-    "services.title": "Services.",
-    "services.inquire": "Inquire ↗",
+    "services.title": "Ways to work together.",
+    "services.inquire": "Inquire",
     "s1.name": "Visual Identity",
-    "s1.q": "From strategy to system.",
-    "s1.p": "Positioning, personality and creative direction come first. Then the visual language: logo system, typography, colour, graphic elements and art direction, all documented in clear guidelines.",
+    "s1.q": "From the first conversation to the smallest graphic detail.",
+    "s1.p": "A visual system built around your brand.",
     "s1.pkg": "The Signature Package",
     "s1.groups": [["Discovery", ["Brand discovery", "Narrative & personality", "Visual positioning", "Concept & moodboard"]], ["Identity system", ["Primary & secondary logos", "Supporting marks", "Colour palette", "Typography", "Graphic elements", "Image & art direction"]], ["Delivery", ["Application previews", "Brand guidelines", "Final file library"]]],
     "s1.more.q": "Need more?",
     "s1.more.p": "Add any graphic design service below.",
-    "s1.subject": "Visual Identity — The Signature Package",
+    "s1.subject": "Visual Identity, The Signature Package",
     "s2.name": "Graphic Design",
-    "s2.q": "The identity, applied.",
-    "s2.p": "Print, packaging and digital pieces, designed as part of an identity project or on their own, for brands that already have one.",
+    "s2.q": "Existing identities, new contexts.",
+    "s2.p": "Design for print, packaging, editorial and digital.",
     "s2.groups": [
       ["Print", ["Editorial & publications", "Packaging & labels", "Stationery", "Catalogues & brochures", "Posters & menus"]],
       ["Digital", ["Social media", "Campaign assets", "Presentations", "Digital publications", "Newsletter design"]]
@@ -54,7 +56,7 @@ const I18N = {
 
     /* ---------- FAQ ---------- */
     "faq.title": "The practical\nbits.",
-    "faq.items": [["Who do you work with?", "Founders, independent businesses and professionals who see design as part of the business — often architecture studios, restaurants and independent practices, in Brazil and abroad."], ["How much does a project cost?", "It depends on the scope. You'll get a detailed proposal before committing to anything."], ["Can I pay in instalments?", "Yes — for clients in Brazil and abroad. Terms are in the proposal."], ["How do I start?", "Send the short pre-brief from the Services page. I reply with a proposal; once it's signed and the first payment is in, your dates are booked."], ["How long does it take?", "It depends on the project. Your proposal includes a timeline. Got a deadline? Say so early."], ["Can I customise The Signature Package?", "Yes. Add any graphic design service to it."], ["Can I hire you for just one piece?", "Yes, including work for brands that already have an identity."], ["Can I commission just a logo?", "No. A logo on its own rarely does the job, so I only design complete identity systems."], ["Do you work internationally?", "Yes. Fully remote, in English or Portuguese."], ["How do revisions work?", "Your proposal sets the rounds included. Anything extra is quoted separately."], ["What files will I receive?", "Print- and screen-ready finals. Formats and source files are agreed in the proposal."], ["Will I own the final designs?", "Rights are set out in the contract. Third-party assets may need their own licences."], ["Is printing included?", "No. You get production-ready artwork; printing is arranged separately."], ["Can we work together on an ongoing basis?", "Yes — recurring projects and agency collaborations, depending on availability."]],
+    "faq.items": [["Who do you work with?", "Founders, independent businesses and professionals who see design as part of the business, often architecture studios, restaurants and independent practices, in Brazil and abroad."], ["How much does a project cost?", "It depends on the scope. You'll get a detailed proposal before committing to anything."], ["Can I pay in instalments?", "Yes, for clients in Brazil and abroad. Terms are in the proposal."], ["How do I start?", "Send the short pre-brief from the Services page. I reply with a proposal; once it's signed and the first payment is in, your dates are booked."], ["How long does it take?", "It depends on the project. Your proposal includes a timeline. Got a deadline? Say so early."], ["Can I customise The Signature Package?", "Yes. Add any graphic design service to it."], ["Can I hire you for just one piece?", "Yes, including work for brands that already have an identity."], ["Can I commission just a logo?", "No. A logo on its own rarely does the job, so I only design complete identity systems."], ["Do you work internationally?", "Yes. Fully remote, in English or Portuguese."], ["How do revisions work?", "Your proposal sets the rounds included. Anything extra is quoted separately."], ["What files will I receive?", "Print- and screen-ready finals. Formats and source files are agreed in the proposal."], ["Will I own the final designs?", "Rights are set out in the contract. Third-party assets may need their own licences."], ["Is printing included?", "No. You get production-ready artwork; printing is arranged separately."], ["Can we work together on an ongoing basis?", "Yes: recurring projects and agency collaborations, depending on availability."]],
 
     /* ---------- contato / rodapé ---------- */
     "footer.top": "Back to top ↑",
@@ -78,7 +80,7 @@ const I18N = {
     "ch.1.title": "Context",
     "ch.1.body": "Who the client is, what moment the business was in and what had to change. Plain facts, two or three sentences.",
     "ch.2.title": "The idea",
-    "ch.2.body": "The single idea the identity is built on — often an image or a metaphor taken from the business itself — and why it belongs to this brand only.",
+    "ch.2.body": "The single idea the identity is built on (often an image or a metaphor taken from the business itself) and why it belongs to this brand only.",
     "ch.3.title": "The system",
     "ch.3.body": "How the idea became a system: mark, type, colour, graphic rules and where it lives now. End with a thank-you to the client.",
     "project.prev": "Previous",
@@ -89,40 +91,42 @@ const I18N = {
   },
 
   pt: {
+    "footer.sign": "Desenhado de forma independente no Brasil. Disponível no mundo todo.",
     /* ---------- geral ---------- */
     "footer.faq": "FAQ",
     "footer.enquiries": "Novos projetos",
     "footer.hand": "novos projetos ↑",
-    "footer.about": "Nives Studio é um estúdio independente de identidade visual e design gráfico, liderado por Marina Santana. No Brasil, atendendo o mundo.",
-    "services.lede": "O estúdio trabalha em duas frentes: sistemas de identidade construídos sobre uma estratégia clara, e as peças que levam essas marcas para o mundo — impresso, embalagem e digital. Todo projeto é conduzido pela Marina, da primeira conversa aos arquivos finais.",
-    "intro.b": "Marcas com ponto de vista.",
-    "intro.a": "Estúdio independente de design, no Brasil.",
-    "meta.title": "Nives Studio — Identidade visual & design gráfico",
+    "footer.about": "Tem algo em mente? Vamos conversar.",
+    "services.lede": "O estúdio trabalha em duas frentes: sistemas de identidade construídos sobre uma estratégia clara, e as peças que levam essas marcas para o mundo: impresso, embalagem e digital. Todo projeto é conduzido pela Marina, da primeira conversa aos arquivos finais.",
+    "intro.b": "No Brasil, trabalhando além das fronteiras.",
+    "intro.a": "Prática independente em identidade visual e design gráfico.",
+    "meta.title": "Nives Studio | Identidade visual & design gráfico",
     "meta.description": "Nives Studio é um estúdio independente de identidade visual e design gráfico, liderado por Marina Santana. No Brasil, atendendo o mundo.",
-    "meta.services": "Serviços — Nives Studio",
+    "meta.services": "Formas de trabalhar juntos | Nives Studio",
+    "meta.prebrief": "Novo projeto | Nives Studio",
     "nav.skip": "Pular para o conteúdo",
     "nav.work": "Projetos",
     "nav.services": "Serviços",
     "nav.contact": "Contato",
 
 
-    "work.view": "Abrir projeto ↗",
+    "work.view": "Abrir projeto",
 
 
     /* ---------- serviços ---------- */
-    "services.title": "Serviços.",
-    "services.inquire": "Quero um orçamento ↗",
+    "services.title": "Formas de trabalhar juntos.",
+    "services.inquire": "Quero um orçamento",
     "s1.name": "Identidade Visual",
-    "s1.q": "Da estratégia ao sistema.",
-    "s1.p": "Primeiro vêm posicionamento, personalidade e direção criativa. Depois, a linguagem visual: sistema de logo, tipografia, cor, elementos gráficos e direção de arte, tudo documentado em um manual claro.",
+    "s1.q": "Da primeira conversa ao menor detalhe gráfico.",
+    "s1.p": "Um sistema visual construído em torno da sua marca.",
     "s1.pkg": "O Pacote Signature",
     "s1.groups": [["Descoberta", ["Descoberta da marca", "Narrativa & personalidade", "Posicionamento visual", "Conceito & moodboard"]], ["Sistema de identidade", ["Logos principal & secundários", "Marcas de apoio", "Paleta de cores", "Tipografia", "Elementos gráficos", "Direção de imagem & de arte"]], ["Entrega", ["Prévias de aplicação", "Manual da marca", "Biblioteca de arquivos finais"]]],
     "s1.more.q": "Precisa de mais?",
     "s1.more.p": "Adicione qualquer serviço de design gráfico abaixo.",
-    "s1.subject": "Identidade Visual — Pacote Signature",
+    "s1.subject": "Identidade Visual, Pacote Signature",
     "s2.name": "Design Gráfico",
-    "s2.q": "A identidade, aplicada.",
-    "s2.p": "Peças impressas, embalagens e digitais, criadas dentro de um projeto de identidade ou à parte, para marcas que já têm uma.",
+    "s2.q": "Identidades existentes, novos contextos.",
+    "s2.p": "Design para impresso, embalagem, editorial e digital.",
     "s2.groups": [
       ["Impresso", ["Editorial & publicações", "Embalagens & rótulos", "Papelaria", "Catálogos & folders", "Cartazes & cardápios"]],
       ["Digital", ["Redes sociais", "Peças de campanha", "Apresentações", "Publicações digitais", "Design de newsletter"]]
@@ -132,7 +136,7 @@ const I18N = {
 
     /* ---------- FAQ ---------- */
     "faq.title": "As questões\npráticas.",
-    "faq.items": [["Com quem você trabalha?", "Fundadores, negócios independentes e profissionais que enxergam o design como parte do negócio — muitas vezes escritórios de arquitetura, restaurantes e profissionais autônomos, no Brasil e fora dele."], ["Quanto custa um projeto?", "Depende do escopo. Você recebe uma proposta detalhada antes de fechar qualquer coisa."], ["Posso parcelar?", "Sim — para clientes do Brasil e de fora. As condições vêm na proposta."], ["Como eu começo?", "Preencha o pré-briefing curtinho na página de Serviços. Eu respondo com uma proposta; contrato assinado e primeiro pagamento feito, suas datas ficam reservadas."], ["Quanto tempo leva?", "Depende do projeto. A proposta traz um cronograma. Tem prazo? Me avise logo no começo."], ["Posso personalizar o Pacote Signature?", "Sim. Dá para somar qualquer serviço de design gráfico."], ["Posso contratar só uma peça?", "Sim, inclusive para marcas que já têm identidade."], ["Posso encomendar só um logo?", "Não. Um logo sozinho quase nunca resolve, por isso só desenho sistemas de identidade completos."], ["Você atende fora do Brasil?", "Sim. Tudo a distância, em português ou em inglês."], ["Como funcionam as alterações?", "A proposta define as rodadas incluídas. O que passar disso é orçado à parte."], ["Quais arquivos eu recebo?", "Finais prontos para impressão e tela. Formatos e arquivos abertos são combinados na proposta."], ["Os designs finais serão meus?", "Os direitos ficam definidos no contrato. Recursos de terceiros podem pedir licença própria."], ["A impressão está incluída?", "Não. Você recebe a arte final pronta para produção; a gráfica é combinada à parte."], ["Podemos trabalhar juntos de forma contínua?", "Sim — projetos recorrentes e parcerias com agências, conforme a agenda."]],
+    "faq.items": [["Com quem você trabalha?", "Fundadores, negócios independentes e profissionais que enxergam o design como parte do negócio, muitas vezes escritórios de arquitetura, restaurantes e profissionais autônomos, no Brasil e fora dele."], ["Quanto custa um projeto?", "Depende do escopo. Você recebe uma proposta detalhada antes de fechar qualquer coisa."], ["Posso parcelar?", "Sim, para clientes do Brasil e de fora. As condições vêm na proposta."], ["Como eu começo?", "Preencha o pré-briefing curtinho na página de Serviços. Eu respondo com uma proposta; contrato assinado e primeiro pagamento feito, suas datas ficam reservadas."], ["Quanto tempo leva?", "Depende do projeto. A proposta traz um cronograma. Tem prazo? Me avise logo no começo."], ["Posso personalizar o Pacote Signature?", "Sim. Dá para somar qualquer serviço de design gráfico."], ["Posso contratar só uma peça?", "Sim, inclusive para marcas que já têm identidade."], ["Posso encomendar só um logo?", "Não. Um logo sozinho quase nunca resolve, por isso só desenho sistemas de identidade completos."], ["Você atende fora do Brasil?", "Sim. Tudo a distância, em português ou em inglês."], ["Como funcionam as alterações?", "A proposta define as rodadas incluídas. O que passar disso é orçado à parte."], ["Quais arquivos eu recebo?", "Finais prontos para impressão e tela. Formatos e arquivos abertos são combinados na proposta."], ["Os designs finais serão meus?", "Os direitos ficam definidos no contrato. Recursos de terceiros podem pedir licença própria."], ["A impressão está incluída?", "Não. Você recebe a arte final pronta para produção; a gráfica é combinada à parte."], ["Podemos trabalhar juntos de forma contínua?", "Sim: projetos recorrentes e parcerias com agências, conforme a agenda."]],
 
     /* ---------- contato / rodapé ---------- */
     "footer.top": "Voltar ao topo ↑",
@@ -156,7 +160,7 @@ const I18N = {
     "ch.1.title": "Contexto",
     "ch.1.body": "Quem é o cliente, em que momento o negócio estava e o que precisava mudar. Fatos simples, em duas ou três frases.",
     "ch.2.title": "A ideia",
-    "ch.2.body": "A ideia única em que a identidade se apoia — muitas vezes uma imagem ou metáfora tirada do próprio negócio — e por que ela pertence só a esta marca.",
+    "ch.2.body": "A ideia única em que a identidade se apoia (muitas vezes uma imagem ou metáfora tirada do próprio negócio) e por que ela pertence só a esta marca.",
     "ch.3.title": "O sistema",
     "ch.3.body": "Como a ideia virou sistema: marca, tipografia, cor, regras gráficas e onde ela vive hoje. Feche agradecendo ao cliente.",
     "project.prev": "Anterior",

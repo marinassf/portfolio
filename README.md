@@ -42,3 +42,17 @@ Site estático (HTML, CSS e JS puros, sem build). Abra `index.html` ou publique 
 - Quem usa "reduzir movimento" no sistema vê tudo parado e legível.
 
 Fontes: Sofia Sans Condensed (SIL OFL) e nv (Nives Studio), em `assets/fonts`. Textura de xerox: `assets/xerox.jpg`.
+
+## Pré-briefing (prebrief.html)
+
+Um formulário único, em etapas, com três fluxos (Visual Identity, Graphic Design, Not sure yet).
+Links: `prebrief.html`, `prebrief.html?s=identity`, `?s=design`, `?s=unsure`.
+
+Tudo fica em `js/prebrief.js`, no topo do arquivo:
+- `WEB3FORMS_KEY`: chave de envio.
+- `COMMERCIAL`: as duas tabelas de preço, independentes (PT = BRL, EN = USD). Para mudar preços ou faixas, edite só aqui.
+- `UI`, `F` (perguntas), `STEPS` e `FLOWS`: textos, perguntas e a ordem das etapas.
+- `PRIVACY_URL`: **pendente**. Preencha com o link da política de privacidade quando ela existir; o link aparece sozinho na revisão.
+
+O idioma do site define a moeda. Trocar de idioma mantém as respostas e limpa só a faixa de investimento.
+As respostas ficam no sessionStorage da aba (sem nome, e-mail, empresa e cargo) e são apagadas após o envio.

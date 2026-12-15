@@ -40,7 +40,7 @@
       ["project.year", P.year]
     ].filter(([, v]) => v);
 
-    document.title = `${P.name} — Nives Studio`;
+    document.title = `${P.name} | Nives Studio`;
 
     mount.innerHTML = `
       <section class="p-intro snap" data-fit-box>

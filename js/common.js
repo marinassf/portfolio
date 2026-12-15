@@ -73,7 +73,7 @@ const NV = (() => {
     if (weather) document.querySelectorAll("[data-weather]").forEach((el) => {
       const c = weather.code;
       const key = c <= 1 ? "clear" : c <= 3 ? "cloudy" : (c === 45 || c === 48) ? "fog" : c >= 95 ? "storm" : "rain";
-      el.textContent = `${Math.round(weather.temp)}°C, ${t("weather." + key)}`;
+      el.textContent = `, ${Math.round(weather.temp)}°C, ${t("weather." + key)}`;
       el.hidden = false;
     });
   }
