@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nives Studio</title>
+  <meta name="description" content="Independent design studio. Visual identity &amp; graphic design by Marina Santana.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nv.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.is-loading .hw > span{transform:none;opacity:1}.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body class="is-paper is-long is-snap" data-title="meta.services">
+  <!-- filtros: giz de cera (gigantes) e traço irregular (riscos) -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="crayon" color-interpolation-filters="sRGB" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.9" numOctaves="3" seed="7" result="streak"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
+      <feBlend in="streak" in2="grain" mode="multiply" result="tex"/>
+      <feColorMatrix in="tex" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 3.35" result="mask"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feComposite in="rough" in2="mask" operator="in"/>
+    </filter>
+    <filter id="rough" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="scribble" viewBox="0 0 200 80" preserveAspectRatio="none">
+      <path pathLength="1" d="M40 14 C 92 2, 178 6, 192 30 C 204 56, 132 76, 78 72 C 26 68, 2 54, 10 34 C 18 14, 70 6, 122 8 C 150 9, 168 12, 176 18"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-i18n="nav.skip">Skip to content</a>
+
+  <!-- ============ TOPO ============ -->
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="Nives Studio"><span>Nives</span> <span>Studio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="index.html#work"><span class="roll" data-i18n="nav.work">Projects</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a><a class="nav__link" href="#services" data-spy-default><span class="roll" data-i18n="nav.services">Services</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a><a class="nav__link" href="#contact" data-spy="contact"><span class="roll" data-i18n="nav.contact">Contact</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a>
+      <span class="nav__lang" role="group" aria-label="Language">
+        <button class="roll" type="button" data-lang="en">EN</button><span aria-hidden="true">/</span><button class="roll" type="button" data-lang="pt">PT</button>
+      </span>
+    </nav>
+  </header>
+
+  <!-- ============ SERVIÇOS + FAQ (listas montadas por js/services.js a partir de js/i18n.js) ============ -->
+  <main class="long" id="content">
+    <section class="s-intro snap" id="services" data-fit-box>
+      <h1 class="giant s-title" data-fit data-fit-max="30"><span data-i18n="services.title">What I do.</span></h1>
+      <p class="text-l s-lede" data-i18n="services.lede"></p>
+    </section>
+
+    <!-- 01 · identidade visual -->
+    <section class="service grid snap reveal" aria-labelledby="s1-name">
+      <div class="service__side">
+        <p class="label" data-i18n="s1.name">Visual Identity</p>
+      </div>
+      <div class="service__main">
+        <h2 class="headline service__q" id="s1-name" data-i18n="s1.q">What does your brand look like when the logo isn't there?</h2>
+        <p class="text service__p" data-i18n="s1.p"></p>
+
+        <div class="pkg">
+          <h3 class="pkg__title" data-draw><span data-i18n="s1.pkg">The Signature Package</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></h3>
+          <div class="groups" data-groups="s1.groups"></div>
+        </div>
+
+        <p class="text service__more"><strong data-i18n="s1.more.q">Need a little more?</strong> <span data-i18n="s1.more.p"></span></p>
+        <a class="text service__cta" href="prebrief.html?s=identity"><span class="roll" data-i18n="services.inquire">Get a proposal ↗</span></a>
+      </div>
+    </section>
+
+    <!-- 02 · design gráfico -->
+    <section class="service grid snap reveal" aria-labelledby="s2-name">
+      <div class="service__side">
+        <p class="label" data-i18n="s2.name">Graphic Design</p>
+      </div>
+      <div class="service__main">
+        <h2 class="headline service__q" id="s2-name" data-i18n="s2.q">Some things are worth a second look.</h2>
+        <p class="text service__p" data-i18n="s2.p"></p>
+        <div class="groups groups--2" data-groups="s2.groups"></div>
+        <p class="text service__more" data-i18n="s2.note"></p>
+        <a class="text service__cta" href="prebrief.html?s=design"><span class="roll" data-i18n="services.inquire">Get a proposal ↗</span></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq grid snap" id="faq" aria-labelledby="faq-title">
+      <div class="service__side">
+        <h2 class="headline faq__title" id="faq-title" data-i18n="faq.title">The practical bits.</h2>
+      </div>
+      <div class="service__main">
+        <div class="faq__list" data-faq></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ / CONTATO (igual em todas as páginas) ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__cols">
+      <div class="footer__about">
+        <p class="text-l" data-i18n="footer.about">An independent visual identity and graphic design studio. Based in Brazil, working worldwide.</p>
+      </div>
+      <div class="footer__contact">
+        <a class="footer__mail" href="mailto:hello@nives.studio" data-subject="footer.subject" data-draw><span class="roll">hello@nives.studio</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a>
+        <p class="hand footer__hand" aria-hidden="true" data-i18n="footer.hand">new projects ↑</p>
+      </div>
+      <div class="footer__links text-l">
+        <a class="roll" href="https://www.instagram.com/" target="_blank" rel="noopener" data-link="instagram">Instagram</a>
+        <a class="roll" href="https://www.behance.net/" target="_blank" rel="noopener" data-link="behance">Behance</a>
+        <a class="roll" href="services.html#faq" data-i18n="footer.faq">FAQ</a>
+      </div>
+    </div>
+    <div class="footer__base text">
+      <p>© <span data-year>2026</span> Nives Studio</p>
+      <p><span data-i18n="status.country">Brasil</span>, <span data-clock>--:--</span> — <span data-open>—</span><span data-weather hidden></span></p>
+      <p><a class="roll" href="#top" data-top data-i18n="footer.top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/services.js"></script>
+</body>
+</html>

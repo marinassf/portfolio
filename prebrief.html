@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nives Studio</title>
+  <meta name="description" content="Independent design studio. Visual identity &amp; graphic design by Marina Santana.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nv.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.is-loading .hw > span{transform:none;opacity:1}.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body class="is-paper is-form">
+  <!-- filtros: giz de cera (gigantes) e traço irregular (riscos) -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="crayon" color-interpolation-filters="sRGB" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.9" numOctaves="3" seed="7" result="streak"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
+      <feBlend in="streak" in2="grain" mode="multiply" result="tex"/>
+      <feColorMatrix in="tex" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 3.35" result="mask"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feComposite in="rough" in2="mask" operator="in"/>
+    </filter>
+    <filter id="rough" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="scribble" viewBox="0 0 200 80" preserveAspectRatio="none">
+      <path pathLength="1" d="M40 14 C 92 2, 178 6, 192 30 C 204 56, 132 76, 78 72 C 26 68, 2 54, 10 34 C 18 14, 70 6, 122 8 C 150 9, 168 12, 176 18"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-i18n="nav.skip">Skip to content</a>
+
+  <!-- ============ TOPO ============ -->
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="Nives Studio"><span>Nives</span> <span>Studio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="index.html#work"><span class="roll" data-i18n="nav.work">Projects</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a><a class="nav__link" href="services.html" data-spy-default><span class="roll" data-i18n="nav.services">Services</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a><a class="nav__link" href="index.html#contact"><span class="roll" data-i18n="nav.contact">Contact</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a>
+      <span class="nav__lang" role="group" aria-label="Language">
+        <button class="roll" type="button" data-lang="en">EN</button><span aria-hidden="true">/</span><button class="roll" type="button" data-lang="pt">PT</button>
+      </span>
+    </nav>
+  </header>
+
+  <!-- ============ PRÉ-BRIEFING (montado por js/prebrief.js; ?s=identity ou ?s=design) ============ -->
+  <main class="long" id="content" data-prebrief></main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/prebrief.js"></script>
+</body>
+</html>

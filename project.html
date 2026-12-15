@@ -1,106 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="is-loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project — Nives Studio</title>
-  <meta name="description" content="Nives Studio is an independent graphic design studio from Brazil: brand identity and graphic design across print and digital, for clients worldwide.">
-  <link rel="canonical" href="https://nives.studio/project" data-canonical>
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Nives Studio">
-  <meta property="og:title" content="Nives Studio — Brand identity & graphic design">
-  <meta property="og:description" content="An independent studio for brand identity and graphic design, across print and digital.">
-  <meta property="og:url" content="https://nives.studio/project">
-  <meta property="og:image" content="https://nives.studio/assets/og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f5f3ee">
+  <title>Nives Studio</title>
+  <meta name="description" content="Independent design studio. Visual identity &amp; graphic design by Marina Santana.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/familjen-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="pages.css?v=1">
-  <script>/* antes da primeira pintura: transição de entrada + estados iniciais do movimento.
-       Se motion.js não carregar em 3 s, tudo aparece normalmente. */
-    (function (r) {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      r.classList.add("motion");
-      try { if (sessionStorage.getItem("nives-curtain") === "1") r.classList.add("curtain-in"); } catch (e) {}
-      setTimeout(function () { if (!window.__motionReady) r.classList.remove("motion", "curtain-in"); }, 3000);
-    })(document.documentElement);
-  </script>
+  <link rel="preload" href="assets/fonts/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nv.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.is-loading .hw > span{transform:none;opacity:1}.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="curtain" aria-hidden="true"><span class="curtain__mark">Nives Studio</span></div>
-  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<body class="is-paper is-long is-snap">
+  <!-- filtros: giz de cera (gigantes) e traço irregular (riscos) -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="crayon" color-interpolation-filters="sRGB" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.9" numOctaves="3" seed="7" result="streak"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
+      <feBlend in="streak" in2="grain" mode="multiply" result="tex"/>
+      <feColorMatrix in="tex" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 3.35" result="mask"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feComposite in="rough" in2="mask" operator="in"/>
+    </filter>
+    <filter id="rough" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="scribble" viewBox="0 0 200 80" preserveAspectRatio="none">
+      <path pathLength="1" d="M40 14 C 92 2, 178 6, 192 30 C 204 56, 132 76, 78 72 C 26 68, 2 54, 10 34 C 18 14, 70 6, 122 8 C 150 9, 168 12, 176 18"/>
+    </symbol>
+  </svg>
 
-<header class="header is-compact" data-header>
-    <a class="header__mark" href="index.html" aria-label="Nives Studio — home"><span class="header__markText">Nives Studio</span></a>
-    <nav class="header__nav m" aria-label="Main">
-      <a href="index.html#work" data-i18n="nav.work">Work</a>
-      <a href="index.html#services" data-i18n="nav.services">Services</a>
-      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+  <a class="skip" href="#content" data-i18n="nav.skip">Skip to content</a>
+
+  <!-- ============ TOPO ============ -->
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="Nives Studio"><span>Nives</span> <span>Studio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="index.html#work" data-spy-default><span class="roll" data-i18n="nav.work">Projects</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a><a class="nav__link" href="services.html"><span class="roll" data-i18n="nav.services">Services</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a><a class="nav__link" href="#contact" data-spy="contact"><span class="roll" data-i18n="nav.contact">Contact</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a>
+      <span class="nav__lang" role="group" aria-label="Language">
+        <button class="roll" type="button" data-lang="en">EN</button><span aria-hidden="true">/</span><button class="roll" type="button" data-lang="pt">PT</button>
+      </span>
     </nav>
-    <div class="header__lang m" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
-    </div>
   </header>
 
-  <main id="main" class="proj">
-    <div class="proj__crumb grid">
-      <a class="proj__back" href="index.html#work" data-no-roll>← <span data-i18n="p.back">All projects</span></a>
-      <span class="proj__count" data-p="count"></span>
-    </div>
+  <!-- ============ PROJETO (montado por js/project.js a partir de js/data.js) ============ -->
+  <main class="long" id="content" data-project></main>
 
-    <!-- título + ficha técnica -->
-    <header class="proj__meta grid">
-      <h1 class="proj__name" data-p="name">&nbsp;</h1>
-      <dl class="proj__field"><dt data-i18n="p.type">Project type</dt><dd data-p="discipline">—</dd></dl>
-      <dl class="proj__field"><dt data-i18n="p.role">Role</dt><dd data-p="role">—</dd></dl>
-      <dl class="proj__field"><dt data-i18n="p.year">Year</dt><dd data-p="year">—</dd></dl>
-    </header>
-    <div class="proj__hero grid">
-      <p class="proj__desc" data-p="desc">&nbsp;</p>
-      <figure class="proj__cover"><div class="print"><div class="media" data-reveal="media"><img data-p-cover alt=""></div></div></figure>
-    </div>
-
-    <!-- blocos do projeto, montados a partir de data.js -->
-    <div class="proj__blocks" data-blocks></div>
-
-    <!-- anterior / próximo -->
-    <nav class="proj__next grid" aria-label="More projects" data-next></nav>
-  </main>
-
-<footer class="footer pfoot" id="contact">
-    <div class="footer__sheet">
-      <h2 class="serif footer__title" data-i18n="ct.title">What are you working on?</h2>
-      <p class="hand footer__note" data-i18n="ct.intro">Tell me a little about your project.</p>
-      <div class="footer__fold" aria-hidden="true"></div>
-      <div class="footer__cta">
-        <a class="btn m" href="enquiry/"><span data-i18n="cta.start">Start a project</span> <span class="arrow" aria-hidden="true">→</span></a>
-        <div class="status">
-          <p class="status__line serif"><span>Brasil</span> <span class="status__sep" aria-hidden="true">•</span> <time data-clock>--:--:--</time></p>
-          <p class="status__line serif" data-weather hidden><span data-temp></span> <span data-wlabel></span> <span class="status__icon" data-wicon aria-hidden="true"></span></p>
-          <p class="status__pill m" data-office><span class="status__dot" aria-hidden="true"></span><span data-office-text>&nbsp;</span></p>
-        </div>
+  <!-- ============ RODAPÉ / CONTATO (igual em todas as páginas) ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__cols">
+      <div class="footer__about">
+        <p class="text-l" data-i18n="footer.about">An independent visual identity and graphic design studio. Based in Brazil, working worldwide.</p>
       </div>
-      <div class="footer__info m">
-        <p class="copy-mail"><a href="mailto:hello@nives.studio" data-copy="hello@nives.studio">hello@nives.studio</a><span class="sr-only" aria-live="polite" data-copy-live></span></p>
-        <!-- LINKS: coloque aqui os endereços reais -->
-        <p><a href="#">Instagram</a><br><a href="#">Behance</a></p>
-        <p><span data-i18n="f.studio">Nives Studio © 2026</span><br><span data-i18n="f.indep">Independent graphic design.</span></p>
-        <p><a href="privacy/" data-i18n="f.privacy">Privacy</a></p>
+      <div class="footer__contact">
+        <a class="footer__mail" href="mailto:hello@nives.studio" data-subject="footer.subject" data-draw><span class="roll">hello@nives.studio</span><svg class="mark" aria-hidden="true"><use href="#scribble"/></svg></a>
+        <p class="hand footer__hand" aria-hidden="true" data-i18n="footer.hand">new projects ↑</p>
       </div>
+      <div class="footer__links text-l">
+        <a class="roll" href="https://www.instagram.com/" target="_blank" rel="noopener" data-link="instagram">Instagram</a>
+        <a class="roll" href="https://www.behance.net/" target="_blank" rel="noopener" data-link="behance">Behance</a>
+        <a class="roll" href="services.html#faq" data-i18n="footer.faq">FAQ</a>
+      </div>
+    </div>
+    <div class="footer__base text">
+      <p>© <span data-year>2026</span> Nives Studio</p>
+      <p><span data-i18n="status.country">Brasil</span>, <span data-clock>--:--</span> — <span data-open>—</span><span data-weather hidden></span></p>
+      <p><a class="roll" href="#top" data-top data-i18n="footer.top">Back to top ↑</a></p>
     </div>
   </footer>
 
-
-  <script src="data.js?v=2" defer></script>
-  <script src="translations.js?v=2" defer></script>
-  <script src="project.js?v=2" defer></script>
-  <script src="inner.js?v=3" defer></script>
-  <script src="status.js?v=1" defer></script>
-  <script src="motion.js?v=2" defer></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/project.js"></script>
 </body>
 </html>
